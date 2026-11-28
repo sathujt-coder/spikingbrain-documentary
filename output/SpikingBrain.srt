@@ -1,0 +1,864 @@
+1
+00:00:00,000 --> 00:00:02,973
+Hãy tưởng tượng một trí tuệ nhân tạo có khả năng đọc hàng triệu token,
+
+2
+00:00:02,973 --> 00:00:05,372
+nhưng không cần liên tục kích hoạt toàn bộ mạng neural.
+
+3
+00:00:05,372 --> 00:00:08,335
+Một kiến trúc AI lấy cảm hứng từ cách bộ não con người truyền tín hiệu,
+
+4
+00:00:08,335 --> 00:00:11,361
+với mục tiêu xử lý thông tin nhanh hơn và sử dụng ít năng lượng hơn.
+
+5
+00:00:11,361 --> 00:00:13,888
+Các nhà nghiên cứu Trung Quốc gọi nó là SpikingBrain.
+
+6
+00:00:13,888 --> 00:00:18,448
+Trong một thử nghiệm với đầu vào cực dài, nhóm nghiên cứu dự báo tốc độ tạo token đầu tiên có thể nhanh
+
+7
+00:00:18,448 --> 00:00:20,830
+hơn Transformer truyền thống trên một trăm lần.
+
+8
+00:00:20,830 --> 00:00:22,794
+Nhưng điều gì thực sự đứng sau con số này?
+
+9
+00:00:22,794 --> 00:00:27,627
+Và liệu SpikingBrain có thể thay đổi cách chúng ta xây dựng, triển khai và vận hành các hệ thống trí tuệ
+
+10
+00:00:27,627 --> 00:00:28,287
+nhân tạo?
+
+11
+00:00:28,287 --> 00:00:33,024
+Để hiểu SpikingBrain, trước tiên chúng ta cần hiểu sự khác biệt giữa bộ não sinh học và mạng neural nhân
+
+12
+00:00:33,024 --> 00:00:33,512
+tạo.
+
+13
+00:00:33,512 --> 00:00:37,875
+Bộ não con người có khoảng tám mươi sáu tỷ neuron. Chúng trao đổi thông tin thông qua các tín hiệu điện
+
+14
+00:00:37,875 --> 00:00:41,004
+và hóa học. Các neuron không nhất thiết phải phát tín hiệu liên tục.
+
+15
+00:00:41,004 --> 00:00:45,006
+Trong khi đó, phần lớn mô hình AI hiện đại dựa trên những phép tính ma trận có mật độ cao.
+
+16
+00:00:45,006 --> 00:00:49,279
+Khi chúng ta gửi một câu hỏi đến một mô hình ngôn ngữ lớn, dữ liệu được chuyển thành các token,
+
+17
+00:00:49,279 --> 00:00:52,886
+biểu diễn dưới dạng những vector số học, rồi xử lý qua nhiều tầng mạng neural.
+
+18
+00:00:52,886 --> 00:00:55,332
+SpikingBrain tìm cách thay đổi cơ chế tính toán này.
+
+19
+00:00:55,332 --> 00:00:58,792
+Được phát triển bởi nhóm nghiên cứu thuộc Viện Hàn lâm Khoa học Trung Quốc và các đối tác,
+
+20
+00:00:58,792 --> 00:01:01,020
+SpikingBrain kết hợp ba công nghệ quan trọng.
+
+21
+00:01:01,020 --> 00:01:04,184
+Thứ nhất là Spiking Neural Networks, mạng neural phát xung.
+
+22
+00:01:04,184 --> 00:01:08,830
+Thứ hai là Linear Attention, cơ chế attention có độ phức tạp tuyến tính theo chiều dài chuỗi trong những
+
+23
+00:01:08,830 --> 00:01:09,865
+điều kiện nhất định.
+
+24
+00:01:09,865 --> 00:01:12,363
+Thứ ba là Sparse Computing, hay tính toán thưa.
+
+25
+00:01:12,363 --> 00:01:17,062
+Thay vì xây dựng một mô hình hoàn toàn mới từ đầu, nhóm nghiên cứu chuyển đổi và huấn luyện tiếp những mô
+
+26
+00:01:17,062 --> 00:01:18,193
+hình ngôn ngữ đã có.
+
+27
+00:01:18,193 --> 00:01:22,283
+Mục tiêu là giữ lại khả năng ngôn ngữ và suy luận hữu ích, đồng thời giảm chi phí tính toán.
+
+28
+00:01:22,283 --> 00:01:26,551
+Tuy nhiên, để hiểu tại sao điều này quan trọng, chúng ta phải nhìn vào giới hạn của Transformer.
+
+29
+00:01:26,551 --> 00:01:29,622
+Transformer là kiến trúc nền tảng của nhiều mô hình ngôn ngữ hiện đại.
+
+30
+00:01:29,622 --> 00:01:34,263
+Hãy lấy một ví dụ đơn giản. Bạn đưa vào AI một tài liệu hướng dẫn lập trình dài một nghìn token.
+
+31
+00:01:34,263 --> 00:01:37,527
+Đầu tiên, tokenizer chia nội dung thành những đơn vị nhỏ. Sau đó,
+
+32
+00:01:37,527 --> 00:01:39,892
+mỗi token được chuyển thành một vector số học.
+
+33
+00:01:39,892 --> 00:01:44,030
+Tại mỗi tầng attention, từ các vector này, mô hình tạo ra ba thành phần: Query,
+
+34
+00:01:44,030 --> 00:01:45,112
+Key và Value.
+
+35
+00:01:45,112 --> 00:01:50,317
+Query đại diện cho thông tin mà một token đang tìm kiếm. Key giúp xác định mức độ phù hợp của những token
+
+36
+00:01:50,317 --> 00:01:53,299
+khác. Value chứa thông tin được sử dụng để tổng hợp kết quả.
+
+37
+00:01:53,299 --> 00:01:57,159
+Transformer tính độ tương đồng giữa Query và Key, chuẩn hóa bằng hàm Softmax,
+
+38
+00:01:57,159 --> 00:01:59,986
+rồi sử dụng kết quả làm trọng số để kết hợp các Value.
+
+39
+00:01:59,986 --> 00:02:03,023
+Cơ chế này giúp AI hiểu mối quan hệ giữa các phần khác nhau của tài liệu.
+
+40
+00:02:03,023 --> 00:02:05,106
+Vấn đề xuất hiện khi tài liệu ngày càng lớn.
+
+41
+00:02:05,106 --> 00:02:09,246
+Nếu có một nghìn token, ma trận attention đầy đủ có kích thước một nghìn nhân một nghìn.
+
+42
+00:02:09,246 --> 00:02:12,972
+Nếu tăng lên mười nghìn token, số vị trí trong ma trận tăng lên một trăm triệu.
+
+43
+00:02:12,972 --> 00:02:16,556
+Độ dài đầu vào tăng mười lần, nhưng số vị trí attention tăng một trăm lần.
+
+44
+00:02:16,556 --> 00:02:19,570
+Đây là độ phức tạp bậc hai, ký hiệu Big O của n bình phương.
+
+45
+00:02:19,570 --> 00:02:23,155
+Với causal attention, mô hình chỉ được nhìn các token hiện tại và quá khứ,
+
+46
+00:02:23,155 --> 00:02:27,401
+nên số cặp tương tác thực tế giảm xuống. Tuy nhiên, độ phức tạp tiệm cận vẫn là bậc hai.
+
+47
+00:02:27,401 --> 00:02:31,920
+Những công nghệ như FlashAttention giúp giảm chi phí truy cập bộ nhớ và tránh lưu toàn bộ ma trận
+
+48
+00:02:31,920 --> 00:02:36,057
+attention. Nhưng chúng không loại bỏ hoàn toàn số phép tính bậc hai của full attention.
+
+49
+00:02:36,057 --> 00:02:41,034
+Trong giai đoạn sinh câu trả lời, mô hình còn phải duy trì KV Cache để lưu Key và Value của các token
+
+50
+00:02:41,034 --> 00:02:41,673
+trước đó.
+
+51
+00:02:41,673 --> 00:02:44,345
+Context càng dài, bộ nhớ cache thường càng lớn.
+
+52
+00:02:44,345 --> 00:02:49,121
+Đây chính là hai bài toán mà những kiến trúc như SpikingBrain muốn giải quyết: giảm chi phí xử lý chuỗi
+
+53
+00:02:49,121 --> 00:02:51,159
+dài và giảm lượng tài nguyên phải sử dụng.
+
+54
+00:02:51,159 --> 00:02:52,929
+Hãy quan sát một neuron sinh học.
+
+55
+00:02:52,929 --> 00:02:57,807
+Neuron nhận tín hiệu từ những neuron khác, tích lũy sự kích thích và có thể phát ra một xung điện khi đạt
+
+56
+00:02:57,807 --> 00:02:58,887
+đến ngưỡng nhất định.
+
+57
+00:02:58,887 --> 00:03:02,633
+Các nhà nghiên cứu lấy cảm hứng từ hiện tượng này để xây dựng Spiking Neural Networks,
+
+58
+00:03:02,633 --> 00:03:03,927
+viết tắt là SNN.
+
+59
+00:03:03,927 --> 00:03:07,321
+Một trong những mô hình neuron phát xung phổ biến là Integrate and Fire,
+
+60
+00:03:07,321 --> 00:03:08,939
+nghĩa là tích lũy và phát xung.
+
+61
+00:03:08,939 --> 00:03:11,671
+Hãy mô phỏng một neuron có ngưỡng kích hoạt bằng một trăm.
+
+62
+00:03:11,671 --> 00:03:15,140
+Tín hiệu đầu tiên có giá trị hai mươi. Neuron tích lũy hai mươi đơn vị.
+
+63
+00:03:15,140 --> 00:03:18,562
+Tín hiệu thứ hai có giá trị ba mươi. Tổng tích lũy tăng lên năm mươi.
+
+64
+00:03:18,562 --> 00:03:20,970
+Neuron chưa đạt ngưỡng, vì vậy chưa phát xung.
+
+65
+00:03:20,970 --> 00:03:24,654
+Tín hiệu thứ ba có giá trị sáu mươi. Tổng tích lũy lúc này là một trăm mười.
+
+66
+00:03:24,654 --> 00:03:28,806
+Ngưỡng đã bị vượt qua. Neuron phát ra một xung và cập nhật lại trạng thái tích lũy.
+
+67
+00:03:28,806 --> 00:03:33,189
+Đây là một ví dụ giản lược. Các mô hình neuron thực tế có thể sử dụng cơ chế suy giảm điện thế,
+
+68
+00:03:33,189 --> 00:03:35,536
+ngưỡng thích nghi và nhiều quy tắc cập nhật khác nhau.
+
+69
+00:03:35,536 --> 00:03:38,341
+SpikingBrain sử dụng cơ chế mã hóa theo xung với ngưỡng động,
+
+70
+00:03:38,341 --> 00:03:41,840
+cho phép biểu diễn giá trị kích hoạt của mạng neural bằng những tín hiệu thưa hơn.
+
+71
+00:03:41,840 --> 00:03:43,771
+Tại sao điều này giúp tiết kiệm năng lượng?
+
+72
+00:03:43,771 --> 00:03:46,676
+Hãy tưởng tượng một phép nhân giữa trọng số và giá trị kích hoạt.
+
+73
+00:03:46,676 --> 00:03:51,120
+Trong phép tính thông thường, giá trị kích hoạt có thể là một số thực được biểu diễn bằng mười sáu bit.
+
+74
+00:03:51,120 --> 00:03:55,612
+Nhưng khi tín hiệu được mã hóa thành xung, phần cứng tương thích có thể sử dụng những phép cộng hoặc phép
+
+75
+00:03:55,612 --> 00:03:58,673
+tính đơn giản hơn, đồng thời bỏ qua một số vị trí không có tín hiệu.
+
+76
+00:03:58,673 --> 00:04:02,180
+Đây là nguyên lý của Event-driven Computing, hay tính toán theo sự kiện.
+
+77
+00:04:02,180 --> 00:04:06,869
+Trong nghiên cứu SpikingBrain bảy tỷ tham số, tỷ lệ thưa của cơ chế mã hóa được báo cáo đạt sáu mươi chín
+
+78
+00:04:06,869 --> 00:04:08,239
+phẩy mười lăm phần trăm.
+
+79
+00:04:08,239 --> 00:04:12,085
+Có nghĩa là trong cách biểu diễn xung được nghiên cứu, phần lớn vị trí có giá trị bằng không.
+
+80
+00:04:12,085 --> 00:04:16,301
+Tuy nhiên, điều này không có nghĩa là gần bảy mươi phần trăm trọng số của toàn bộ mô hình đã bị loại bỏ.
+
+81
+00:04:16,301 --> 00:04:20,123
+Nó cũng không có nghĩa là mọi GPU thông thường có thể tự động bỏ qua toàn bộ các phép tính đó.
+
+82
+00:04:20,123 --> 00:04:22,769
+Muốn khai thác triệt để lợi ích này, chúng ta cần thuật toán,
+
+83
+00:04:22,769 --> 00:04:24,426
+runtime và phần cứng phù hợp.
+
+84
+00:04:24,426 --> 00:04:29,205
+Đây là lý do SpikingBrain có mối liên hệ chặt chẽ với một lĩnh vực khác: Neuromorphic Computing,
+
+85
+00:04:29,205 --> 00:04:31,483
+điện toán mô phỏng cơ chế hoạt động của hệ thần kinh.
+
+86
+00:04:31,483 --> 00:04:34,817
+Cơ chế phát xung giúp SpikingBrain hướng đến việc tiết kiệm năng lượng.
+
+87
+00:04:34,817 --> 00:04:39,095
+Nhưng lợi thế xử lý context dài còn đến từ một thay đổi quan trọng khác: Linear Attention.
+
+88
+00:04:39,095 --> 00:04:43,800
+Như chúng ta đã biết, trong full attention, mô hình phải tính mức độ tương quan giữa Query và các Key
+
+89
+00:04:43,800 --> 00:04:44,479
+liên quan.
+
+90
+00:04:44,479 --> 00:04:47,343
+Khi số token tăng, số cặp tương tác tăng rất nhanh.
+
+91
+00:04:47,343 --> 00:04:50,542
+Linear Attention tiếp cận vấn đề bằng cách thay đổi cách tính attention.
+
+92
+00:04:50,542 --> 00:04:53,400
+Hãy gọi Query là Q, Key là K và Value là V.
+
+93
+00:04:53,400 --> 00:04:58,329
+Trong một dạng Linear Attention sử dụng ánh xạ đặc trưng, chúng ta có thể xây dựng trạng thái tích lũy từ
+
+94
+00:04:58,329 --> 00:05:02,095
+Key và Value, rồi sử dụng Query để truy xuất thông tin từ trạng thái này.
+
+95
+00:05:02,095 --> 00:05:06,783
+Thay vì tạo toàn bộ ma trận tương tác giữa mọi token, mô hình cập nhật một trạng thái đại diện cho thông
+
+96
+00:05:06,783 --> 00:05:07,658
+tin quá khứ.
+
+97
+00:05:07,658 --> 00:05:11,531
+Khi một token mới xuất hiện, trạng thái trước đó được kết hợp với thông tin mới.
+
+98
+00:05:11,531 --> 00:05:14,735
+Query của token hiện tại sau đó được sử dụng để đọc thông tin cần thiết.
+
+99
+00:05:14,735 --> 00:05:17,474
+Hãy quay lại ví dụ tài liệu lập trình dài một nghìn token.
+
+100
+00:05:17,474 --> 00:05:22,378
+Nếu sử dụng một dạng linear attention có trạng thái cố định, mô hình không cần xây dựng ma trận attention
+
+101
+00:05:22,378 --> 00:05:24,067
+một nghìn nhân một nghìn như trước.
+
+102
+00:05:24,067 --> 00:05:28,491
+Khi tăng lên mười nghìn token, chi phí attention theo chiều dài chuỗi có thể tăng gần tuyến tính,
+
+103
+00:05:28,491 --> 00:05:29,948
+thay vì tăng theo bình phương.
+
+104
+00:05:29,948 --> 00:05:34,497
+Trong giai đoạn sinh token, trạng thái của các tầng linear attention phù hợp cũng không nhất thiết phải
+
+105
+00:05:34,497 --> 00:05:37,434
+tăng theo toàn bộ lịch sử như KV Cache của full attention.
+
+106
+00:05:37,434 --> 00:05:42,178
+Đây là lợi thế rất lớn đối với các ứng dụng đọc tài liệu, phân tích nhật ký hệ thống và xử lý source code
+
+107
+00:05:42,178 --> 00:05:42,740
+dài.
+
+108
+00:05:42,740 --> 00:05:44,826
+Nhưng Linear Attention cũng có một điểm yếu.
+
+109
+00:05:44,826 --> 00:05:47,541
+Khi một lượng thông tin rất lớn được nén vào trạng thái hữu hạn,
+
+110
+00:05:47,541 --> 00:05:50,831
+mô hình có thể khó truy xuất chính xác một chi tiết nhỏ ở rất xa.
+
+111
+00:05:50,831 --> 00:05:55,918
+Ví dụ, nếu bạn đưa vào AI toàn bộ source code của một dự án, rồi yêu cầu tìm chính xác một giá trị xuất
+
+112
+00:05:55,918 --> 00:05:59,917
+hiện trong một file cụ thể, việc nén lịch sử có thể khiến mô hình bỏ sót chi tiết đó.
+
+113
+00:05:59,917 --> 00:06:02,579
+Đây là sự đánh đổi giữa hiệu quả tính toán và khả năng ghi nhớ.
+
+114
+00:06:02,579 --> 00:06:06,798
+SpikingBrain sử dụng các cấu hình kiến trúc khác nhau để tìm sự cân bằng giữa hai mục tiêu này.
+
+115
+00:06:06,798 --> 00:06:11,754
+Và ở thế hệ thứ hai, nhóm nghiên cứu phát triển một cơ chế attention lai để cải thiện khả năng truy xuất
+
+116
+00:06:11,754 --> 00:06:12,435
+thông tin.
+
+117
+00:06:12,435 --> 00:06:15,639
+SpikingBrain nhanh hơn các mô hình ngôn ngữ hiện nay một trăm lần.
+
+118
+00:06:15,639 --> 00:06:19,822
+Đây là thông tin được chia sẻ rộng rãi. Nhưng chúng ta cần hiểu chính xác ý nghĩa của con số này.
+
+119
+00:06:19,822 --> 00:06:23,238
+Quá trình inference của một mô hình ngôn ngữ thường được chia thành hai giai đoạn.
+
+120
+00:06:23,238 --> 00:06:26,982
+Giai đoạn đầu tiên được gọi là Prefill. Mô hình đọc và xử lý toàn bộ dữ liệu đầu vào.
+
+121
+00:06:26,982 --> 00:06:31,477
+Giai đoạn thứ hai được gọi là Decode. Mô hình lần lượt sinh các token để tạo thành câu trả lời.
+
+122
+00:06:31,477 --> 00:06:35,838
+Thời gian từ khi nhận yêu cầu đến khi xuất hiện token đầu tiên được gọi là Time to First Token,
+
+123
+00:06:35,838 --> 00:06:37,241
+viết tắt là TTFT.
+
+124
+00:06:37,241 --> 00:06:40,426
+SpikingBrain có lợi thế đặc biệt lớn trong giai đoạn xử lý đầu vào dài.
+
+125
+00:06:40,426 --> 00:06:44,843
+Trong benchmark được công bố cho thế hệ đầu tiên, tại độ dài khoảng hai trăm năm mươi sáu nghìn token,
+
+126
+00:06:44,843 --> 00:06:49,068
+SpikingBrain bảy tỷ tham số đạt mức tăng tốc khoảng bảy phẩy ba lần so với Qwen hai chấm năm,
+
+127
+00:06:49,068 --> 00:06:50,239
+cùng quy mô tham số.
+
+128
+00:06:50,239 --> 00:06:54,898
+Khi context tăng lên một triệu token, mức tăng tốc được báo cáo đạt khoảng hai mươi sáu phẩy năm lần.
+
+129
+00:06:54,898 --> 00:06:58,478
+Tại bốn triệu token, nhóm nghiên cứu công bố mức tăng tốc hơn một trăm lần.
+
+130
+00:06:58,478 --> 00:07:02,833
+Tuy nhiên, con số này phải được hiểu trong cấu hình benchmark và phương pháp so sánh của nghiên cứu.
+
+131
+00:07:02,833 --> 00:07:06,022
+Nó không chứng minh mọi câu trả lời đều được tạo ra nhanh hơn một trăm lần.
+
+132
+00:07:06,022 --> 00:07:09,735
+Các thử nghiệm cũng sử dụng nhiều GPU và tăng tài nguyên phần cứng theo độ dài đầu vào.
+
+133
+00:07:09,735 --> 00:07:14,054
+Bên cạnh tốc độ, nghiên cứu còn đưa ra mức giảm năng lượng lên đến chín mươi bảy phẩy bảy phần trăm đối
+
+134
+00:07:14,054 --> 00:07:18,223
+với phép tính được phân tích, so với phép nhân cộng tích lũy ở độ chính xác FP16.
+
+135
+00:07:18,223 --> 00:07:21,543
+Đây là mức tiết kiệm năng lượng ước tính ở cấp độ phép toán trên phần cứng phù hợp,
+
+136
+00:07:21,543 --> 00:07:23,623
+không phải mức giảm điện năng của toàn bộ máy chủ.
+
+137
+00:07:23,623 --> 00:07:28,498
+Một thành tựu kỹ thuật khác là quá trình huấn luyện tiếp nối bằng khoảng một trăm năm mươi tỷ token trên
+
+138
+00:07:28,498 --> 00:07:30,189
+cụm GPU MetaX của Trung Quốc.
+
+139
+00:07:30,189 --> 00:07:34,460
+Điều này cho thấy khả năng triển khai quy trình huấn luyện trên nền tảng phần cứng không phải NVIDIA.
+
+140
+00:07:34,460 --> 00:07:36,691
+Nhưng điều quan trọng nhất vẫn là chất lượng đầu ra.
+
+141
+00:07:36,691 --> 00:07:41,109
+Một mô hình phản hồi nhanh nhưng thường xuyên đưa ra kết quả sai có thể khiến toàn bộ hệ thống phải thực
+
+142
+00:07:41,109 --> 00:07:42,328
+hiện nhiều lần sửa lỗi.
+
+143
+00:07:42,328 --> 00:07:45,106
+Vì vậy, chúng ta phải đánh giá đồng thời tốc độ, độ chính xác,
+
+144
+00:07:45,106 --> 00:07:47,748
+bộ nhớ và chi phí cho mỗi kết quả thực sự đạt yêu cầu.
+
+145
+00:07:47,748 --> 00:07:52,354
+Tháng tư năm hai nghìn không trăm hai mươi sáu, nhóm nghiên cứu công bố SpikingBrain hai chấm không.
+
+146
+00:07:52,354 --> 00:07:56,837
+Thế hệ mới sử dụng mô hình ngôn ngữ năm tỷ tham số, đồng thời có phiên bản Vision Language Model,
+
+147
+00:07:56,837 --> 00:07:58,819
+hỗ trợ xử lý cả hình ảnh và văn bản.
+
+148
+00:07:58,819 --> 00:08:02,081
+Điểm cải tiến quan trọng nhất nằm ở kiến trúc Dual-Space Sparse Attention,
+
+149
+00:08:02,081 --> 00:08:03,312
+viết tắt là DSSA.
+
+150
+00:08:03,312 --> 00:08:05,889
+Kiến trúc này kết hợp hai hướng attention khác nhau.
+
+151
+00:08:05,889 --> 00:08:10,345
+Hướng thứ nhất là Sparse Softmax Attention, sử dụng cơ chế Mixture of Block Attention,
+
+152
+00:08:10,345 --> 00:08:11,479
+gọi tắt là MoBA.
+
+153
+00:08:11,479 --> 00:08:16,352
+Thay vì xử lý toàn bộ context bằng full attention, mô hình lựa chọn những khối thông tin có liên quan để
+
+154
+00:08:16,352 --> 00:08:17,566
+thực hiện attention.
+
+155
+00:08:17,566 --> 00:08:21,618
+Hướng thứ hai là Sparse Linear Attention, sử dụng cơ chế Sparse State Expansion,
+
+156
+00:08:21,618 --> 00:08:22,782
+gọi tắt là SSE.
+
+157
+00:08:22,782 --> 00:08:26,190
+Cơ chế này hướng đến việc cải thiện khả năng biểu diễn thông tin trong trạng thái bộ nhớ,
+
+158
+00:08:26,190 --> 00:08:28,295
+đồng thời duy trì hiệu quả của linear attention.
+
+159
+00:08:28,295 --> 00:08:33,207
+Bằng cách kết hợp các tầng attention khác nhau, mô hình có thể cân bằng tốt hơn giữa khả năng truy xuất
+
+160
+00:08:33,207 --> 00:08:34,726
+thông tin và chi phí tính toán.
+
+161
+00:08:34,726 --> 00:08:38,650
+SpikingBrain hai chấm không còn sử dụng cơ chế Dual-Path Activation Coding,
+
+162
+00:08:38,650 --> 00:08:40,507
+hỗ trợ hai hướng triển khai phần cứng.
+
+163
+00:08:40,507 --> 00:08:44,780
+Một hướng sử dụng FP8, phù hợp với GPU có khả năng tăng tốc các phép toán tương ứng.
+
+164
+00:08:44,780 --> 00:08:49,670
+Hướng còn lại sử dụng biểu diễn INT8 kết hợp mã hóa xung, hướng đến phần cứng tính toán theo sự kiện.
+
+165
+00:08:49,670 --> 00:08:53,626
+Các kết quả benchmark cho thấy thế hệ thứ hai cải thiện nhiều mặt so với thế hệ đầu tiên.
+
+166
+00:08:53,626 --> 00:08:57,110
+Tuy nhiên, những mô hình Transformer có cùng quy mô, chẳng hạn Qwen,
+
+167
+00:08:57,110 --> 00:08:59,950
+vẫn có thể đạt kết quả cao hơn ở một số bài kiểm tra kiến thức,
+
+168
+00:08:59,950 --> 00:09:01,822
+suy luận hoặc truy xuất thông tin.
+
+169
+00:09:01,822 --> 00:09:05,157
+SpikingBrain hai chấm không không phải một mô hình vượt trội tuyệt đối.
+
+170
+00:09:05,157 --> 00:09:08,261
+Nó là một bước tiến trong việc tìm kiếm sự cân bằng giữa năng lực trí tuệ,
+
+171
+00:09:08,261 --> 00:09:10,144
+hiệu quả tính toán và khả năng triển khai.
+
+172
+00:09:10,144 --> 00:09:14,576
+Một ưu điểm quan trọng của SpikingBrain là nhóm nghiên cứu đã công khai mã nguồn và các checkpoint mô
+
+173
+00:09:14,576 --> 00:09:15,141
+hình.
+
+174
+00:09:15,141 --> 00:09:19,421
+Điều này mở ra khả năng triển khai inference local, không cần trả phí API cho mỗi token.
+
+175
+00:09:19,421 --> 00:09:23,673
+Nhưng chúng ta cần xem xét hai yếu tố: dung lượng bộ nhớ và khả năng tương thích phần mềm.
+
+176
+00:09:23,673 --> 00:09:28,453
+Một mô hình năm tỷ tham số ở độ chính xác mười sáu bit cần khoảng mười gigabyte bộ nhớ chỉ để lưu trọng
+
+177
+00:09:28,453 --> 00:09:28,986
+số.
+
+178
+00:09:28,986 --> 00:09:33,238
+Nếu được lượng tử hóa xuống tám bit, dung lượng trọng số lý thuyết giảm còn khoảng năm gigabyte.
+
+179
+00:09:33,238 --> 00:09:36,713
+Với bốn bit, con số này có thể giảm xuống khoảng hai phẩy năm gigabyte.
+
+180
+00:09:36,713 --> 00:09:40,614
+Tuy nhiên, tổng bộ nhớ thực tế còn bao gồm activation, trạng thái attention,
+
+181
+00:09:40,614 --> 00:09:44,671
+runtime và hệ điều hành. Đồng thời, các định dạng lượng tử hóa tương ứng phải được hỗ trợ.
+
+182
+00:09:44,671 --> 00:09:49,880
+SpikingBrain hai chấm không có implementation dành cho Transformers và plugin dành cho vLLM.
+
+183
+00:09:49,880 --> 00:09:54,592
+Sau khi thiết lập model server, chúng ta có thể xây dựng một dịch vụ API tương thích với định dạng
+
+184
+00:09:54,592 --> 00:09:55,371
+OpenAI.
+
+185
+00:09:55,371 --> 00:10:00,245
+Các ứng dụng Python, JavaScript hoặc Flutter có thể giao tiếp với dịch vụ này mà không cần trực tiếp quản
+
+186
+00:10:00,245 --> 00:10:01,855
+lý toàn bộ quá trình inference.
+
+187
+00:10:01,855 --> 00:10:06,938
+Đối với MacBook sử dụng Apple Silicon, vấn đề lớn không chỉ là RAM mà còn là khả năng hỗ trợ những toán
+
+188
+00:10:06,938 --> 00:10:08,223
+tử đặc biệt của kiến trúc.
+
+189
+00:10:08,223 --> 00:10:12,813
+Không thể mặc định rằng SpikingBrain sẽ chạy bằng Ollama hoặc MLX giống như các model phổ biến khác.
+
+190
+00:10:12,813 --> 00:10:16,730
+Vì vậy, trước khi sử dụng trong production, developer cần kiểm tra runtime,
+
+191
+00:10:16,730 --> 00:10:20,517
+khả năng chạy offline, tốc độ inference, bộ nhớ thực tế và chất lượng đầu ra.
+
+192
+00:10:20,517 --> 00:10:23,912
+Hãy tưởng tượng một công ty phần mềm được vận hành bởi hai mươi bốn AI Agent.
+
+193
+00:10:23,912 --> 00:10:27,753
+Một nhóm Agent phụ trách nghiên cứu thị trường. Một nhóm phân tích nghiệp vụ.
+
+194
+00:10:27,753 --> 00:10:31,249
+Các nhóm khác thực hiện lập kế hoạch, thiết kế, lập trình, kiểm thử,
+
+195
+00:10:31,249 --> 00:10:33,228
+bảo mật, triển khai và marketing.
+
+196
+00:10:33,228 --> 00:10:37,936
+Mỗi nhóm liên tục tạo ra tài liệu, source code, báo cáo, nhật ký thực thi và kết quả kiểm thử.
+
+197
+00:10:37,936 --> 00:10:42,918
+Theo thời gian, khối lượng dữ liệu ngày càng lớn. Đây chính là môi trường mà một kiến trúc xử lý context
+
+198
+00:10:42,918 --> 00:10:44,702
+dài hiệu quả có thể phát huy lợi thế.
+
+199
+00:10:44,702 --> 00:10:49,034
+Trong ORBIT AI Studio, SpikingBrain có thể được tích hợp như một AI Provider độc lập.
+
+200
+00:10:49,034 --> 00:10:51,681
+Smart Model Router sẽ lựa chọn model dựa trên loại công việc,
+
+201
+00:10:51,681 --> 00:10:53,862
+năng lực đã được kiểm chứng và tài nguyên còn lại.
+
+202
+00:10:53,862 --> 00:10:57,801
+Ví dụ, Agent nghiên cứu có thể sử dụng SpikingBrain để phân tích tài liệu dài.
+
+203
+00:10:57,801 --> 00:11:01,496
+Agent QA có thể thử nghiệm khả năng tổng hợp hàng nghìn dòng nhật ký kiểm thử.
+
+204
+00:11:01,496 --> 00:11:06,510
+Trong khi đó, Agent lập trình vẫn có thể sử dụng một model chuyên biệt về code nếu model đó tạo ra kết
+
+205
+00:11:06,510 --> 00:11:07,341
+quả tốt hơn.
+
+206
+00:11:07,341 --> 00:11:11,469
+Hai mươi bốn Agent không nhất thiết phải sử dụng hai mươi bốn instance model riêng biệt.
+
+207
+00:11:11,469 --> 00:11:15,549
+Nhiều Agent có thể chia sẻ một model server thông qua hệ thống hàng đợi và điều phối tài nguyên.
+
+208
+00:11:15,549 --> 00:11:20,491
+Tuy nhiên, trước khi SpikingBrain được sử dụng chính thức, nó phải vượt qua những bài kiểm tra về chất
+
+209
+00:11:20,491 --> 00:11:25,198
+lượng đầu ra, structured output, khả năng suy luận, cross-review và Quality Gates.
+
+210
+00:11:25,198 --> 00:11:27,921
+Một công ty AI hiệu quả không chỉ cần những model chạy nhanh.
+
+211
+00:11:27,921 --> 00:11:31,670
+Nó cần những model tạo ra kết quả đáng tin cậy, với chi phí vận hành hợp lý.
+
+212
+00:11:31,670 --> 00:11:36,491
+SpikingBrain chưa thay thế được Transformer. Nhưng nó cho thấy rằng trí tuệ nhân tạo không nhất thiết
+
+213
+00:11:36,491 --> 00:11:39,035
+phải phát triển bằng cách liên tục tăng kích thước mô hình.
+
+214
+00:11:39,035 --> 00:11:43,385
+Bằng những kiến trúc hiệu quả hơn, AI có thể hướng đến khả năng xử lý nhiều thông tin với ít tài nguyên
+
+215
+00:11:43,385 --> 00:11:43,916
+hơn.
+
+216
+00:11:43,916 --> 00:11:47,963
+Và thước đo cuối cùng không chỉ là tốc độ, mà là chất lượng trí tuệ trên mỗi đơn vị tài nguyên.
+

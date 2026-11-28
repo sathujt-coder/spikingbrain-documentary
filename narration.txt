@@ -1,0 +1,149 @@
+# Mở đầu
+Hãy tưởng tượng một trí tuệ nhân tạo có khả năng đọc hàng triệu token, nhưng không cần liên tục kích hoạt toàn bộ mạng neural.
+Một kiến trúc AI lấy cảm hứng từ cách bộ não con người truyền tín hiệu, với mục tiêu xử lý thông tin nhanh hơn và sử dụng ít năng lượng hơn.
+Các nhà nghiên cứu Trung Quốc gọi nó là SpikingBrain.
+Trong một thử nghiệm với đầu vào cực dài, nhóm nghiên cứu dự báo tốc độ tạo token đầu tiên có thể nhanh hơn Transformer truyền thống trên một trăm lần.
+Nhưng điều gì thực sự đứng sau con số này?
+Và liệu SpikingBrain có thể thay đổi cách chúng ta xây dựng, triển khai và vận hành các hệ thống trí tuệ nhân tạo?
+# 1. SpikingBrain là gì
+Để hiểu SpikingBrain, trước tiên chúng ta cần hiểu sự khác biệt giữa bộ não sinh học và mạng neural nhân tạo.
+Bộ não con người có khoảng tám mươi sáu tỷ neuron. Chúng trao đổi thông tin thông qua các tín hiệu điện và hóa học. Các neuron không nhất thiết phải phát tín hiệu liên tục.
+Trong khi đó, phần lớn mô hình AI hiện đại dựa trên những phép tính ma trận có mật độ cao.
+Khi chúng ta gửi một câu hỏi đến một mô hình ngôn ngữ lớn, dữ liệu được chuyển thành các token, biểu diễn dưới dạng những vector số học, rồi xử lý qua nhiều tầng mạng neural.
+SpikingBrain tìm cách thay đổi cơ chế tính toán này.
+Được phát triển bởi nhóm nghiên cứu thuộc Viện Hàn lâm Khoa học Trung Quốc và các đối tác, SpikingBrain kết hợp ba công nghệ quan trọng.
+Thứ nhất là Spiking Neural Networks, mạng neural phát xung.
+Thứ hai là Linear Attention, cơ chế attention có độ phức tạp tuyến tính theo chiều dài chuỗi trong những điều kiện nhất định.
+Thứ ba là Sparse Computing, hay tính toán thưa.
+Thay vì xây dựng một mô hình hoàn toàn mới từ đầu, nhóm nghiên cứu chuyển đổi và huấn luyện tiếp những mô hình ngôn ngữ đã có.
+Mục tiêu là giữ lại khả năng ngôn ngữ và suy luận hữu ích, đồng thời giảm chi phí tính toán.
+Tuy nhiên, để hiểu tại sao điều này quan trọng, chúng ta phải nhìn vào giới hạn của Transformer.
+# 2. Transformer
+Transformer là kiến trúc nền tảng của nhiều mô hình ngôn ngữ hiện đại.
+Hãy lấy một ví dụ đơn giản. Bạn đưa vào AI một tài liệu hướng dẫn lập trình dài một nghìn token.
+Đầu tiên, tokenizer chia nội dung thành những đơn vị nhỏ. Sau đó, mỗi token được chuyển thành một vector số học.
+Tại mỗi tầng attention, từ các vector này, mô hình tạo ra ba thành phần: Query, Key và Value.
+Query đại diện cho thông tin mà một token đang tìm kiếm. Key giúp xác định mức độ phù hợp của những token khác. Value chứa thông tin được sử dụng để tổng hợp kết quả.
+Transformer tính độ tương đồng giữa Query và Key, chuẩn hóa bằng hàm Softmax, rồi sử dụng kết quả làm trọng số để kết hợp các Value.
+Cơ chế này giúp AI hiểu mối quan hệ giữa các phần khác nhau của tài liệu.
+Vấn đề xuất hiện khi tài liệu ngày càng lớn.
+Nếu có một nghìn token, ma trận attention đầy đủ có kích thước một nghìn nhân một nghìn.
+Nếu tăng lên mười nghìn token, số vị trí trong ma trận tăng lên một trăm triệu.
+Độ dài đầu vào tăng mười lần, nhưng số vị trí attention tăng một trăm lần.
+Đây là độ phức tạp bậc hai, ký hiệu Big O của n bình phương.
+Với causal attention, mô hình chỉ được nhìn các token hiện tại và quá khứ, nên số cặp tương tác thực tế giảm xuống. Tuy nhiên, độ phức tạp tiệm cận vẫn là bậc hai.
+Những công nghệ như FlashAttention giúp giảm chi phí truy cập bộ nhớ và tránh lưu toàn bộ ma trận attention. Nhưng chúng không loại bỏ hoàn toàn số phép tính bậc hai của full attention.
+Trong giai đoạn sinh câu trả lời, mô hình còn phải duy trì KV Cache để lưu Key và Value của các token trước đó.
+Context càng dài, bộ nhớ cache thường càng lớn.
+Đây chính là hai bài toán mà những kiến trúc như SpikingBrain muốn giải quyết: giảm chi phí xử lý chuỗi dài và giảm lượng tài nguyên phải sử dụng.
+# 3. Spiking Neural Networks
+Hãy quan sát một neuron sinh học.
+Neuron nhận tín hiệu từ những neuron khác, tích lũy sự kích thích và có thể phát ra một xung điện khi đạt đến ngưỡng nhất định.
+Các nhà nghiên cứu lấy cảm hứng từ hiện tượng này để xây dựng Spiking Neural Networks, viết tắt là SNN.
+Một trong những mô hình neuron phát xung phổ biến là Integrate and Fire, nghĩa là tích lũy và phát xung.
+Hãy mô phỏng một neuron có ngưỡng kích hoạt bằng một trăm.
+Tín hiệu đầu tiên có giá trị hai mươi. Neuron tích lũy hai mươi đơn vị.
+Tín hiệu thứ hai có giá trị ba mươi. Tổng tích lũy tăng lên năm mươi.
+Neuron chưa đạt ngưỡng, vì vậy chưa phát xung.
+Tín hiệu thứ ba có giá trị sáu mươi. Tổng tích lũy lúc này là một trăm mười.
+Ngưỡng đã bị vượt qua. Neuron phát ra một xung và cập nhật lại trạng thái tích lũy.
+Đây là một ví dụ giản lược. Các mô hình neuron thực tế có thể sử dụng cơ chế suy giảm điện thế, ngưỡng thích nghi và nhiều quy tắc cập nhật khác nhau.
+SpikingBrain sử dụng cơ chế mã hóa theo xung với ngưỡng động, cho phép biểu diễn giá trị kích hoạt của mạng neural bằng những tín hiệu thưa hơn.
+Tại sao điều này giúp tiết kiệm năng lượng?
+Hãy tưởng tượng một phép nhân giữa trọng số và giá trị kích hoạt.
+Trong phép tính thông thường, giá trị kích hoạt có thể là một số thực được biểu diễn bằng mười sáu bit.
+Nhưng khi tín hiệu được mã hóa thành xung, phần cứng tương thích có thể sử dụng những phép cộng hoặc phép tính đơn giản hơn, đồng thời bỏ qua một số vị trí không có tín hiệu.
+Đây là nguyên lý của Event-driven Computing, hay tính toán theo sự kiện.
+Trong nghiên cứu SpikingBrain bảy tỷ tham số, tỷ lệ thưa của cơ chế mã hóa được báo cáo đạt sáu mươi chín phẩy mười lăm phần trăm.
+Có nghĩa là trong cách biểu diễn xung được nghiên cứu, phần lớn vị trí có giá trị bằng không.
+Tuy nhiên, điều này không có nghĩa là gần bảy mươi phần trăm trọng số của toàn bộ mô hình đã bị loại bỏ.
+Nó cũng không có nghĩa là mọi GPU thông thường có thể tự động bỏ qua toàn bộ các phép tính đó.
+Muốn khai thác triệt để lợi ích này, chúng ta cần thuật toán, runtime và phần cứng phù hợp.
+Đây là lý do SpikingBrain có mối liên hệ chặt chẽ với một lĩnh vực khác: Neuromorphic Computing, điện toán mô phỏng cơ chế hoạt động của hệ thần kinh.
+# 4. Linear Attention
+Cơ chế phát xung giúp SpikingBrain hướng đến việc tiết kiệm năng lượng. Nhưng lợi thế xử lý context dài còn đến từ một thay đổi quan trọng khác: Linear Attention.
+Như chúng ta đã biết, trong full attention, mô hình phải tính mức độ tương quan giữa Query và các Key liên quan.
+Khi số token tăng, số cặp tương tác tăng rất nhanh.
+Linear Attention tiếp cận vấn đề bằng cách thay đổi cách tính attention.
+Hãy gọi Query là Q, Key là K và Value là V.
+Trong một dạng Linear Attention sử dụng ánh xạ đặc trưng, chúng ta có thể xây dựng trạng thái tích lũy từ Key và Value, rồi sử dụng Query để truy xuất thông tin từ trạng thái này.
+Thay vì tạo toàn bộ ma trận tương tác giữa mọi token, mô hình cập nhật một trạng thái đại diện cho thông tin quá khứ.
+Khi một token mới xuất hiện, trạng thái trước đó được kết hợp với thông tin mới.
+Query của token hiện tại sau đó được sử dụng để đọc thông tin cần thiết.
+Hãy quay lại ví dụ tài liệu lập trình dài một nghìn token.
+Nếu sử dụng một dạng linear attention có trạng thái cố định, mô hình không cần xây dựng ma trận attention một nghìn nhân một nghìn như trước.
+Khi tăng lên mười nghìn token, chi phí attention theo chiều dài chuỗi có thể tăng gần tuyến tính, thay vì tăng theo bình phương.
+Trong giai đoạn sinh token, trạng thái của các tầng linear attention phù hợp cũng không nhất thiết phải tăng theo toàn bộ lịch sử như KV Cache của full attention.
+Đây là lợi thế rất lớn đối với các ứng dụng đọc tài liệu, phân tích nhật ký hệ thống và xử lý source code dài.
+Nhưng Linear Attention cũng có một điểm yếu.
+Khi một lượng thông tin rất lớn được nén vào trạng thái hữu hạn, mô hình có thể khó truy xuất chính xác một chi tiết nhỏ ở rất xa.
+Ví dụ, nếu bạn đưa vào AI toàn bộ source code của một dự án, rồi yêu cầu tìm chính xác một giá trị xuất hiện trong một file cụ thể, việc nén lịch sử có thể khiến mô hình bỏ sót chi tiết đó.
+Đây là sự đánh đổi giữa hiệu quả tính toán và khả năng ghi nhớ.
+SpikingBrain sử dụng các cấu hình kiến trúc khác nhau để tìm sự cân bằng giữa hai mục tiêu này. Và ở thế hệ thứ hai, nhóm nghiên cứu phát triển một cơ chế attention lai để cải thiện khả năng truy xuất thông tin.
+# 5. Benchmark tốc độ và năng lượng
+SpikingBrain nhanh hơn các mô hình ngôn ngữ hiện nay một trăm lần. Đây là thông tin được chia sẻ rộng rãi. Nhưng chúng ta cần hiểu chính xác ý nghĩa của con số này.
+Quá trình inference của một mô hình ngôn ngữ thường được chia thành hai giai đoạn.
+Giai đoạn đầu tiên được gọi là Prefill. Mô hình đọc và xử lý toàn bộ dữ liệu đầu vào.
+Giai đoạn thứ hai được gọi là Decode. Mô hình lần lượt sinh các token để tạo thành câu trả lời.
+Thời gian từ khi nhận yêu cầu đến khi xuất hiện token đầu tiên được gọi là Time to First Token, viết tắt là TTFT.
+SpikingBrain có lợi thế đặc biệt lớn trong giai đoạn xử lý đầu vào dài.
+Trong benchmark được công bố cho thế hệ đầu tiên, tại độ dài khoảng hai trăm năm mươi sáu nghìn token, SpikingBrain bảy tỷ tham số đạt mức tăng tốc khoảng bảy phẩy ba lần so với Qwen hai chấm năm, cùng quy mô tham số.
+Khi context tăng lên một triệu token, mức tăng tốc được báo cáo đạt khoảng hai mươi sáu phẩy năm lần.
+Tại bốn triệu token, nhóm nghiên cứu công bố mức tăng tốc hơn một trăm lần.
+Tuy nhiên, con số này phải được hiểu trong cấu hình benchmark và phương pháp so sánh của nghiên cứu. Nó không chứng minh mọi câu trả lời đều được tạo ra nhanh hơn một trăm lần.
+Các thử nghiệm cũng sử dụng nhiều GPU và tăng tài nguyên phần cứng theo độ dài đầu vào.
+Bên cạnh tốc độ, nghiên cứu còn đưa ra mức giảm năng lượng lên đến chín mươi bảy phẩy bảy phần trăm đối với phép tính được phân tích, so với phép nhân cộng tích lũy ở độ chính xác FP16.
+Đây là mức tiết kiệm năng lượng ước tính ở cấp độ phép toán trên phần cứng phù hợp, không phải mức giảm điện năng của toàn bộ máy chủ.
+Một thành tựu kỹ thuật khác là quá trình huấn luyện tiếp nối bằng khoảng một trăm năm mươi tỷ token trên cụm GPU MetaX của Trung Quốc.
+Điều này cho thấy khả năng triển khai quy trình huấn luyện trên nền tảng phần cứng không phải NVIDIA.
+Nhưng điều quan trọng nhất vẫn là chất lượng đầu ra.
+Một mô hình phản hồi nhanh nhưng thường xuyên đưa ra kết quả sai có thể khiến toàn bộ hệ thống phải thực hiện nhiều lần sửa lỗi.
+Vì vậy, chúng ta phải đánh giá đồng thời tốc độ, độ chính xác, bộ nhớ và chi phí cho mỗi kết quả thực sự đạt yêu cầu.
+# 6. SpikingBrain 2.0
+Tháng tư năm hai nghìn không trăm hai mươi sáu, nhóm nghiên cứu công bố SpikingBrain hai chấm không.
+Thế hệ mới sử dụng mô hình ngôn ngữ năm tỷ tham số, đồng thời có phiên bản Vision Language Model, hỗ trợ xử lý cả hình ảnh và văn bản.
+Điểm cải tiến quan trọng nhất nằm ở kiến trúc Dual-Space Sparse Attention, viết tắt là DSSA.
+Kiến trúc này kết hợp hai hướng attention khác nhau.
+Hướng thứ nhất là Sparse Softmax Attention, sử dụng cơ chế Mixture of Block Attention, gọi tắt là MoBA.
+Thay vì xử lý toàn bộ context bằng full attention, mô hình lựa chọn những khối thông tin có liên quan để thực hiện attention.
+Hướng thứ hai là Sparse Linear Attention, sử dụng cơ chế Sparse State Expansion, gọi tắt là SSE.
+Cơ chế này hướng đến việc cải thiện khả năng biểu diễn thông tin trong trạng thái bộ nhớ, đồng thời duy trì hiệu quả của linear attention.
+Bằng cách kết hợp các tầng attention khác nhau, mô hình có thể cân bằng tốt hơn giữa khả năng truy xuất thông tin và chi phí tính toán.
+SpikingBrain hai chấm không còn sử dụng cơ chế Dual-Path Activation Coding, hỗ trợ hai hướng triển khai phần cứng.
+Một hướng sử dụng FP8, phù hợp với GPU có khả năng tăng tốc các phép toán tương ứng.
+Hướng còn lại sử dụng biểu diễn INT8 kết hợp mã hóa xung, hướng đến phần cứng tính toán theo sự kiện.
+Các kết quả benchmark cho thấy thế hệ thứ hai cải thiện nhiều mặt so với thế hệ đầu tiên.
+Tuy nhiên, những mô hình Transformer có cùng quy mô, chẳng hạn Qwen, vẫn có thể đạt kết quả cao hơn ở một số bài kiểm tra kiến thức, suy luận hoặc truy xuất thông tin.
+SpikingBrain hai chấm không không phải một mô hình vượt trội tuyệt đối. Nó là một bước tiến trong việc tìm kiếm sự cân bằng giữa năng lực trí tuệ, hiệu quả tính toán và khả năng triển khai.
+# 7. Triển khai local
+Một ưu điểm quan trọng của SpikingBrain là nhóm nghiên cứu đã công khai mã nguồn và các checkpoint mô hình.
+Điều này mở ra khả năng triển khai inference local, không cần trả phí API cho mỗi token.
+Nhưng chúng ta cần xem xét hai yếu tố: dung lượng bộ nhớ và khả năng tương thích phần mềm.
+Một mô hình năm tỷ tham số ở độ chính xác mười sáu bit cần khoảng mười gigabyte bộ nhớ chỉ để lưu trọng số.
+Nếu được lượng tử hóa xuống tám bit, dung lượng trọng số lý thuyết giảm còn khoảng năm gigabyte.
+Với bốn bit, con số này có thể giảm xuống khoảng hai phẩy năm gigabyte.
+Tuy nhiên, tổng bộ nhớ thực tế còn bao gồm activation, trạng thái attention, runtime và hệ điều hành. Đồng thời, các định dạng lượng tử hóa tương ứng phải được hỗ trợ.
+SpikingBrain hai chấm không có implementation dành cho Transformers và plugin dành cho vLLM.
+Sau khi thiết lập model server, chúng ta có thể xây dựng một dịch vụ API tương thích với định dạng OpenAI.
+Các ứng dụng Python, JavaScript hoặc Flutter có thể giao tiếp với dịch vụ này mà không cần trực tiếp quản lý toàn bộ quá trình inference.
+Đối với MacBook sử dụng Apple Silicon, vấn đề lớn không chỉ là RAM mà còn là khả năng hỗ trợ những toán tử đặc biệt của kiến trúc.
+Không thể mặc định rằng SpikingBrain sẽ chạy bằng Ollama hoặc MLX giống như các model phổ biến khác.
+Vì vậy, trước khi sử dụng trong production, developer cần kiểm tra runtime, khả năng chạy offline, tốc độ inference, bộ nhớ thực tế và chất lượng đầu ra.
+# 8. ORBIT AI Studio
+Hãy tưởng tượng một công ty phần mềm được vận hành bởi hai mươi bốn AI Agent.
+Một nhóm Agent phụ trách nghiên cứu thị trường. Một nhóm phân tích nghiệp vụ. Các nhóm khác thực hiện lập kế hoạch, thiết kế, lập trình, kiểm thử, bảo mật, triển khai và marketing.
+Mỗi nhóm liên tục tạo ra tài liệu, source code, báo cáo, nhật ký thực thi và kết quả kiểm thử.
+Theo thời gian, khối lượng dữ liệu ngày càng lớn. Đây chính là môi trường mà một kiến trúc xử lý context dài hiệu quả có thể phát huy lợi thế.
+Trong ORBIT AI Studio, SpikingBrain có thể được tích hợp như một AI Provider độc lập.
+Smart Model Router sẽ lựa chọn model dựa trên loại công việc, năng lực đã được kiểm chứng và tài nguyên còn lại.
+Ví dụ, Agent nghiên cứu có thể sử dụng SpikingBrain để phân tích tài liệu dài.
+Agent QA có thể thử nghiệm khả năng tổng hợp hàng nghìn dòng nhật ký kiểm thử.
+Trong khi đó, Agent lập trình vẫn có thể sử dụng một model chuyên biệt về code nếu model đó tạo ra kết quả tốt hơn.
+Hai mươi bốn Agent không nhất thiết phải sử dụng hai mươi bốn instance model riêng biệt.
+Nhiều Agent có thể chia sẻ một model server thông qua hệ thống hàng đợi và điều phối tài nguyên.
+Tuy nhiên, trước khi SpikingBrain được sử dụng chính thức, nó phải vượt qua những bài kiểm tra về chất lượng đầu ra, structured output, khả năng suy luận, cross-review và Quality Gates.
+Một công ty AI hiệu quả không chỉ cần những model chạy nhanh. Nó cần những model tạo ra kết quả đáng tin cậy, với chi phí vận hành hợp lý.
+# Kết luận
+SpikingBrain chưa thay thế được Transformer. Nhưng nó cho thấy rằng trí tuệ nhân tạo không nhất thiết phải phát triển bằng cách liên tục tăng kích thước mô hình.
+Bằng những kiến trúc hiệu quả hơn, AI có thể hướng đến khả năng xử lý nhiều thông tin với ít tài nguyên hơn.
+Và thước đo cuối cùng không chỉ là tốc độ, mà là chất lượng trí tuệ trên mỗi đơn vị tài nguyên.
