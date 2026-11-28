@@ -1,0 +1,1730 @@
+[
+  {
+    "chapter": 0,
+    "title": "Mở đầu",
+    "p": 0,
+    "text": "Hãy tưởng tượng một trí tuệ nhân tạo có khả năng đọc hàng triệu token,",
+    "start": 0.0,
+    "end": 2.9726984126984126
+  },
+  {
+    "chapter": 0,
+    "title": "Mở đầu",
+    "p": 0,
+    "text": "nhưng không cần liên tục kích hoạt toàn bộ mạng neural.",
+    "start": 2.9726984126984126,
+    "end": 5.372471655328798
+  },
+  {
+    "chapter": 0,
+    "title": "Mở đầu",
+    "p": 1,
+    "text": "Một kiến trúc AI lấy cảm hứng từ cách bộ não con người truyền tín hiệu,",
+    "start": 5.372471655328798,
+    "end": 8.334648526077098
+  },
+  {
+    "chapter": 0,
+    "title": "Mở đầu",
+    "p": 1,
+    "text": "với mục tiêu xử lý thông tin nhanh hơn và sử dụng ít năng lượng hơn.",
+    "start": 8.334648526077098,
+    "end": 11.360861678004536
+  },
+  {
+    "chapter": 0,
+    "title": "Mở đầu",
+    "p": 2,
+    "text": "Các nhà nghiên cứu Trung Quốc gọi nó là SpikingBrain.",
+    "start": 11.360861678004536,
+    "end": 13.888253968253968
+  },
+  {
+    "chapter": 0,
+    "title": "Mở đầu",
+    "p": 3,
+    "text": "Trong một thử nghiệm với đầu vào cực dài, nhóm nghiên cứu dự báo tốc độ tạo token đầu tiên có thể nhanh",
+    "start": 13.888253968253968,
+    "end": 18.44825396825397
+  },
+  {
+    "chapter": 0,
+    "title": "Mở đầu",
+    "p": 3,
+    "text": "hơn Transformer truyền thống trên một trăm lần.",
+    "start": 18.44825396825397,
+    "end": 20.83034013605442
+  },
+  {
+    "chapter": 0,
+    "title": "Mở đầu",
+    "p": 4,
+    "text": "Nhưng điều gì thực sự đứng sau con số này?",
+    "start": 20.83034013605442,
+    "end": 22.793786848072564
+  },
+  {
+    "chapter": 0,
+    "title": "Mở đầu",
+    "p": 5,
+    "text": "Và liệu SpikingBrain có thể thay đổi cách chúng ta xây dựng, triển khai và vận hành các hệ thống trí tuệ",
+    "start": 22.793786848072564,
+    "end": 27.62734693877551
+  },
+  {
+    "chapter": 0,
+    "title": "Mở đầu",
+    "p": 5,
+    "text": "nhân tạo?",
+    "start": 27.62734693877551,
+    "end": 28.286893424036283
+  },
+  {
+    "chapter": 1,
+    "title": "1. SpikingBrain là gì",
+    "p": 0,
+    "text": "Để hiểu SpikingBrain, trước tiên chúng ta cần hiểu sự khác biệt giữa bộ não sinh học và mạng neural nhân",
+    "start": 28.286893424036283,
+    "end": 33.02412698412699
+  },
+  {
+    "chapter": 1,
+    "title": "1. SpikingBrain là gì",
+    "p": 0,
+    "text": "tạo.",
+    "start": 33.02412698412699,
+    "end": 33.51174603174603
+  },
+  {
+    "chapter": 1,
+    "title": "1. SpikingBrain là gì",
+    "p": 1,
+    "text": "Bộ não con người có khoảng tám mươi sáu tỷ neuron. Chúng trao đổi thông tin thông qua các tín hiệu điện",
+    "start": 33.51174603174603,
+    "end": 37.875464852607706
+  },
+  {
+    "chapter": 1,
+    "title": "1. SpikingBrain là gì",
+    "p": 1,
+    "text": "và hóa học. Các neuron không nhất thiết phải phát tín hiệu liên tục.",
+    "start": 37.875464852607706,
+    "end": 41.004172335600906
+  },
+  {
+    "chapter": 1,
+    "title": "1. SpikingBrain là gì",
+    "p": 2,
+    "text": "Trong khi đó, phần lớn mô hình AI hiện đại dựa trên những phép tính ma trận có mật độ cao.",
+    "start": 41.004172335600906,
+    "end": 45.006031746031745
+  },
+  {
+    "chapter": 1,
+    "title": "1. SpikingBrain là gì",
+    "p": 3,
+    "text": "Khi chúng ta gửi một câu hỏi đến một mô hình ngôn ngữ lớn, dữ liệu được chuyển thành các token,",
+    "start": 45.006031746031745,
+    "end": 49.27854875283447
+  },
+  {
+    "chapter": 1,
+    "title": "1. SpikingBrain là gì",
+    "p": 3,
+    "text": "biểu diễn dưới dạng những vector số học, rồi xử lý qua nhiều tầng mạng neural.",
+    "start": 49.27854875283447,
+    "end": 52.88557823129252
+  },
+  {
+    "chapter": 1,
+    "title": "1. SpikingBrain là gì",
+    "p": 4,
+    "text": "SpikingBrain tìm cách thay đổi cơ chế tính toán này.",
+    "start": 52.88557823129252,
+    "end": 55.331927437641724
+  },
+  {
+    "chapter": 1,
+    "title": "1. SpikingBrain là gì",
+    "p": 5,
+    "text": "Được phát triển bởi nhóm nghiên cứu thuộc Viện Hàn lâm Khoa học Trung Quốc và các đối tác,",
+    "start": 55.331927437641724,
+    "end": 58.7924716553288
+  },
+  {
+    "chapter": 1,
+    "title": "1. SpikingBrain là gì",
+    "p": 5,
+    "text": "SpikingBrain kết hợp ba công nghệ quan trọng.",
+    "start": 58.7924716553288,
+    "end": 61.01986394557823
+  },
+  {
+    "chapter": 1,
+    "title": "1. SpikingBrain là gì",
+    "p": 6,
+    "text": "Thứ nhất là Spiking Neural Networks, mạng neural phát xung.",
+    "start": 61.01986394557823,
+    "end": 64.18390022675737
+  },
+  {
+    "chapter": 1,
+    "title": "1. SpikingBrain là gì",
+    "p": 7,
+    "text": "Thứ hai là Linear Attention, cơ chế attention có độ phức tạp tuyến tính theo chiều dài chuỗi trong những",
+    "start": 64.18390022675737,
+    "end": 68.83038548752835
+  },
+  {
+    "chapter": 1,
+    "title": "1. SpikingBrain là gì",
+    "p": 7,
+    "text": "điều kiện nhất định.",
+    "start": 68.83038548752835,
+    "end": 69.86530612244898
+  },
+  {
+    "chapter": 1,
+    "title": "1. SpikingBrain là gì",
+    "p": 8,
+    "text": "Thứ ba là Sparse Computing, hay tính toán thưa.",
+    "start": 69.86530612244898,
+    "end": 72.36285714285714
+  },
+  {
+    "chapter": 1,
+    "title": "1. SpikingBrain là gì",
+    "p": 9,
+    "text": "Thay vì xây dựng một mô hình hoàn toàn mới từ đầu, nhóm nghiên cứu chuyển đổi và huấn luyện tiếp những mô",
+    "start": 72.36285714285714,
+    "end": 77.06244897959184
+  },
+  {
+    "chapter": 1,
+    "title": "1. SpikingBrain là gì",
+    "p": 9,
+    "text": "hình ngôn ngữ đã có.",
+    "start": 77.06244897959184,
+    "end": 78.19333333333333
+  },
+  {
+    "chapter": 1,
+    "title": "1. SpikingBrain là gì",
+    "p": 10,
+    "text": "Mục tiêu là giữ lại khả năng ngôn ngữ và suy luận hữu ích, đồng thời giảm chi phí tính toán.",
+    "start": 78.19333333333333,
+    "end": 82.28263038548752
+  },
+  {
+    "chapter": 1,
+    "title": "1. SpikingBrain là gì",
+    "p": 11,
+    "text": "Tuy nhiên, để hiểu tại sao điều này quan trọng, chúng ta phải nhìn vào giới hạn của Transformer.",
+    "start": 82.28263038548752,
+    "end": 86.5512925170068
+  },
+  {
+    "chapter": 2,
+    "title": "2. Transformer",
+    "p": 0,
+    "text": "Transformer là kiến trúc nền tảng của nhiều mô hình ngôn ngữ hiện đại.",
+    "start": 86.5512925170068,
+    "end": 89.62181405895691
+  },
+  {
+    "chapter": 2,
+    "title": "2. Transformer",
+    "p": 1,
+    "text": "Hãy lấy một ví dụ đơn giản. Bạn đưa vào AI một tài liệu hướng dẫn lập trình dài một nghìn token.",
+    "start": 89.62181405895691,
+    "end": 94.26263038548753
+  },
+  {
+    "chapter": 2,
+    "title": "2. Transformer",
+    "p": 2,
+    "text": "Đầu tiên, tokenizer chia nội dung thành những đơn vị nhỏ. Sau đó,",
+    "start": 94.26263038548753,
+    "end": 97.52671201814059
+  },
+  {
+    "chapter": 2,
+    "title": "2. Transformer",
+    "p": 2,
+    "text": "mỗi token được chuyển thành một vector số học.",
+    "start": 97.52671201814059,
+    "end": 99.89201814058957
+  },
+  {
+    "chapter": 2,
+    "title": "2. Transformer",
+    "p": 3,
+    "text": "Tại mỗi tầng attention, từ các vector này, mô hình tạo ra ba thành phần: Query,",
+    "start": 99.89201814058957,
+    "end": 104.0304761904762
+  },
+  {
+    "chapter": 2,
+    "title": "2. Transformer",
+    "p": 3,
+    "text": "Key và Value.",
+    "start": 104.0304761904762,
+    "end": 105.11242630385487
+  },
+  {
+    "chapter": 2,
+    "title": "2. Transformer",
+    "p": 4,
+    "text": "Query đại diện cho thông tin mà một token đang tìm kiếm. Key giúp xác định mức độ phù hợp của những token",
+    "start": 105.11242630385487,
+    "end": 110.31678004535148
+  },
+  {
+    "chapter": 2,
+    "title": "2. Transformer",
+    "p": 4,
+    "text": "khác. Value chứa thông tin được sử dụng để tổng hợp kết quả.",
+    "start": 110.31678004535148,
+    "end": 113.29913832199547
+  },
+  {
+    "chapter": 2,
+    "title": "2. Transformer",
+    "p": 5,
+    "text": "Transformer tính độ tương đồng giữa Query và Key, chuẩn hóa bằng hàm Softmax,",
+    "start": 113.29913832199547,
+    "end": 117.15877551020408
+  },
+  {
+    "chapter": 2,
+    "title": "2. Transformer",
+    "p": 5,
+    "text": "rồi sử dụng kết quả làm trọng số để kết hợp các Value.",
+    "start": 117.15877551020408,
+    "end": 119.98639455782313
+  },
+  {
+    "chapter": 2,
+    "title": "2. Transformer",
+    "p": 6,
+    "text": "Cơ chế này giúp AI hiểu mối quan hệ giữa các phần khác nhau của tài liệu.",
+    "start": 119.98639455782313,
+    "end": 123.02294784580499
+  },
+  {
+    "chapter": 2,
+    "title": "2. Transformer",
+    "p": 7,
+    "text": "Vấn đề xuất hiện khi tài liệu ngày càng lớn.",
+    "start": 123.02294784580499,
+    "end": 125.10603174603175
+  },
+  {
+    "chapter": 2,
+    "title": "2. Transformer",
+    "p": 8,
+    "text": "Nếu có một nghìn token, ma trận attention đầy đủ có kích thước một nghìn nhân một nghìn.",
+    "start": 125.10603174603175,
+    "end": 129.2463492063492
+  },
+  {
+    "chapter": 2,
+    "title": "2. Transformer",
+    "p": 9,
+    "text": "Nếu tăng lên mười nghìn token, số vị trí trong ma trận tăng lên một trăm triệu.",
+    "start": 129.2463492063492,
+    "end": 132.97151927437642
+  },
+  {
+    "chapter": 2,
+    "title": "2. Transformer",
+    "p": 10,
+    "text": "Độ dài đầu vào tăng mười lần, nhưng số vị trí attention tăng một trăm lần.",
+    "start": 132.97151927437642,
+    "end": 136.5558276643991
+  },
+  {
+    "chapter": 2,
+    "title": "2. Transformer",
+    "p": 11,
+    "text": "Đây là độ phức tạp bậc hai, ký hiệu Big O của n bình phương.",
+    "start": 136.5558276643991,
+    "end": 139.57024943310657
+  },
+  {
+    "chapter": 2,
+    "title": "2. Transformer",
+    "p": 12,
+    "text": "Với causal attention, mô hình chỉ được nhìn các token hiện tại và quá khứ,",
+    "start": 139.57024943310657,
+    "end": 143.1554195011338
+  },
+  {
+    "chapter": 2,
+    "title": "2. Transformer",
+    "p": 12,
+    "text": "nên số cặp tương tác thực tế giảm xuống. Tuy nhiên, độ phức tạp tiệm cận vẫn là bậc hai.",
+    "start": 143.1554195011338,
+    "end": 147.40090702947845
+  },
+  {
+    "chapter": 2,
+    "title": "2. Transformer",
+    "p": 13,
+    "text": "Những công nghệ như FlashAttention giúp giảm chi phí truy cập bộ nhớ và tránh lưu toàn bộ ma trận",
+    "start": 147.40090702947845,
+    "end": 151.92
+  },
+  {
+    "chapter": 2,
+    "title": "2. Transformer",
+    "p": 13,
+    "text": "attention. Nhưng chúng không loại bỏ hoàn toàn số phép tính bậc hai của full attention.",
+    "start": 151.92,
+    "end": 156.05655328798187
+  },
+  {
+    "chapter": 2,
+    "title": "2. Transformer",
+    "p": 14,
+    "text": "Trong giai đoạn sinh câu trả lời, mô hình còn phải duy trì KV Cache để lưu Key và Value của các token",
+    "start": 156.05655328798187,
+    "end": 161.03360544217688
+  },
+  {
+    "chapter": 2,
+    "title": "2. Transformer",
+    "p": 14,
+    "text": "trước đó.",
+    "start": 161.03360544217688,
+    "end": 161.67278911564625
+  },
+  {
+    "chapter": 2,
+    "title": "2. Transformer",
+    "p": 15,
+    "text": "Context càng dài, bộ nhớ cache thường càng lớn.",
+    "start": 161.67278911564625,
+    "end": 164.34485260770975
+  },
+  {
+    "chapter": 2,
+    "title": "2. Transformer",
+    "p": 16,
+    "text": "Đây chính là hai bài toán mà những kiến trúc như SpikingBrain muốn giải quyết: giảm chi phí xử lý chuỗi",
+    "start": 164.34485260770975,
+    "end": 169.12072562358276
+  },
+  {
+    "chapter": 2,
+    "title": "2. Transformer",
+    "p": 16,
+    "text": "dài và giảm lượng tài nguyên phải sử dụng.",
+    "start": 169.12072562358276,
+    "end": 171.1590022675737
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 0,
+    "text": "Hãy quan sát một neuron sinh học.",
+    "start": 171.1590022675737,
+    "end": 172.92879818594105
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 1,
+    "text": "Neuron nhận tín hiệu từ những neuron khác, tích lũy sự kích thích và có thể phát ra một xung điện khi đạt",
+    "start": 172.92879818594105,
+    "end": 177.80725623582765
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 1,
+    "text": "đến ngưỡng nhất định.",
+    "start": 177.80725623582765,
+    "end": 178.88730158730158
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 2,
+    "text": "Các nhà nghiên cứu lấy cảm hứng từ hiện tượng này để xây dựng Spiking Neural Networks,",
+    "start": 178.88730158730158,
+    "end": 182.63256235827666
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 2,
+    "text": "viết tắt là SNN.",
+    "start": 182.63256235827666,
+    "end": 183.92712018140588
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 3,
+    "text": "Một trong những mô hình neuron phát xung phổ biến là Integrate and Fire,",
+    "start": 183.92712018140588,
+    "end": 187.32122448979592
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 3,
+    "text": "nghĩa là tích lũy và phát xung.",
+    "start": 187.32122448979592,
+    "end": 188.93863945578232
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 4,
+    "text": "Hãy mô phỏng một neuron có ngưỡng kích hoạt bằng một trăm.",
+    "start": 188.93863945578232,
+    "end": 191.67120181405895
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 5,
+    "text": "Tín hiệu đầu tiên có giá trị hai mươi. Neuron tích lũy hai mươi đơn vị.",
+    "start": 191.67120181405895,
+    "end": 195.13990929705216
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 6,
+    "text": "Tín hiệu thứ hai có giá trị ba mươi. Tổng tích lũy tăng lên năm mươi.",
+    "start": 195.13990929705216,
+    "end": 198.56204081632654
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 7,
+    "text": "Neuron chưa đạt ngưỡng, vì vậy chưa phát xung.",
+    "start": 198.56204081632654,
+    "end": 200.97047619047618
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 8,
+    "text": "Tín hiệu thứ ba có giá trị sáu mươi. Tổng tích lũy lúc này là một trăm mười.",
+    "start": 200.97047619047618,
+    "end": 204.65383219954649
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 9,
+    "text": "Ngưỡng đã bị vượt qua. Neuron phát ra một xung và cập nhật lại trạng thái tích lũy.",
+    "start": 204.65383219954649,
+    "end": 208.80589569160998
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 10,
+    "text": "Đây là một ví dụ giản lược. Các mô hình neuron thực tế có thể sử dụng cơ chế suy giảm điện thế,",
+    "start": 208.80589569160998,
+    "end": 213.1891156462585
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 10,
+    "text": "ngưỡng thích nghi và nhiều quy tắc cập nhật khác nhau.",
+    "start": 213.1891156462585,
+    "end": 215.5360544217687
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 11,
+    "text": "SpikingBrain sử dụng cơ chế mã hóa theo xung với ngưỡng động,",
+    "start": 215.5360544217687,
+    "end": 218.3409523809524
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 11,
+    "text": "cho phép biểu diễn giá trị kích hoạt của mạng neural bằng những tín hiệu thưa hơn.",
+    "start": 218.3409523809524,
+    "end": 221.84004535147392
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 12,
+    "text": "Tại sao điều này giúp tiết kiệm năng lượng?",
+    "start": 221.84004535147392,
+    "end": 223.7708843537415
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 13,
+    "text": "Hãy tưởng tượng một phép nhân giữa trọng số và giá trị kích hoạt.",
+    "start": 223.7708843537415,
+    "end": 226.67591836734695
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 14,
+    "text": "Trong phép tính thông thường, giá trị kích hoạt có thể là một số thực được biểu diễn bằng mười sáu bit.",
+    "start": 226.67591836734695,
+    "end": 231.12009070294783
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 15,
+    "text": "Nhưng khi tín hiệu được mã hóa thành xung, phần cứng tương thích có thể sử dụng những phép cộng hoặc phép",
+    "start": 231.12009070294783,
+    "end": 235.6118820861678
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 15,
+    "text": "tính đơn giản hơn, đồng thời bỏ qua một số vị trí không có tín hiệu.",
+    "start": 235.6118820861678,
+    "end": 238.67333333333335
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 16,
+    "text": "Đây là nguyên lý của Event-driven Computing, hay tính toán theo sự kiện.",
+    "start": 238.67333333333335,
+    "end": 242.17995464852606
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 17,
+    "text": "Trong nghiên cứu SpikingBrain bảy tỷ tham số, tỷ lệ thưa của cơ chế mã hóa được báo cáo đạt sáu mươi chín",
+    "start": 242.17995464852606,
+    "end": 246.8690702947846
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 17,
+    "text": "phẩy mười lăm phần trăm.",
+    "start": 246.8690702947846,
+    "end": 248.23909297052154
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 18,
+    "text": "Có nghĩa là trong cách biểu diễn xung được nghiên cứu, phần lớn vị trí có giá trị bằng không.",
+    "start": 248.23909297052154,
+    "end": 252.08462585034013
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 19,
+    "text": "Tuy nhiên, điều này không có nghĩa là gần bảy mươi phần trăm trọng số của toàn bộ mô hình đã bị loại bỏ.",
+    "start": 252.08462585034013,
+    "end": 256.3009070294785
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 20,
+    "text": "Nó cũng không có nghĩa là mọi GPU thông thường có thể tự động bỏ qua toàn bộ các phép tính đó.",
+    "start": 256.3009070294785,
+    "end": 260.1225396825397
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 21,
+    "text": "Muốn khai thác triệt để lợi ích này, chúng ta cần thuật toán,",
+    "start": 260.1225396825397,
+    "end": 262.76897959183674
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 21,
+    "text": "runtime và phần cứng phù hợp.",
+    "start": 262.76897959183674,
+    "end": 264.4261678004535
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 22,
+    "text": "Đây là lý do SpikingBrain có mối liên hệ chặt chẽ với một lĩnh vực khác: Neuromorphic Computing,",
+    "start": 264.4261678004535,
+    "end": 269.2045351473923
+  },
+  {
+    "chapter": 3,
+    "title": "3. Spiking Neural Networks",
+    "p": 22,
+    "text": "điện toán mô phỏng cơ chế hoạt động của hệ thần kinh.",
+    "start": 269.2045351473923,
+    "end": 271.48331065759635
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 0,
+    "text": "Cơ chế phát xung giúp SpikingBrain hướng đến việc tiết kiệm năng lượng.",
+    "start": 271.48331065759635,
+    "end": 274.81718820861676
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 0,
+    "text": "Nhưng lợi thế xử lý context dài còn đến từ một thay đổi quan trọng khác: Linear Attention.",
+    "start": 274.81718820861676,
+    "end": 279.0951927437642
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 1,
+    "text": "Như chúng ta đã biết, trong full attention, mô hình phải tính mức độ tương quan giữa Query và các Key",
+    "start": 279.0951927437642,
+    "end": 283.8002267573696
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 1,
+    "text": "liên quan.",
+    "start": 283.8002267573696,
+    "end": 284.47909297052155
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 2,
+    "text": "Khi số token tăng, số cặp tương tác tăng rất nhanh.",
+    "start": 284.47909297052155,
+    "end": 287.34299319727893
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 3,
+    "text": "Linear Attention tiếp cận vấn đề bằng cách thay đổi cách tính attention.",
+    "start": 287.34299319727893,
+    "end": 290.541768707483
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 4,
+    "text": "Hãy gọi Query là Q, Key là K và Value là V.",
+    "start": 290.541768707483,
+    "end": 293.40009070294786
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 5,
+    "text": "Trong một dạng Linear Attention sử dụng ánh xạ đặc trưng, chúng ta có thể xây dựng trạng thái tích lũy từ",
+    "start": 293.40009070294786,
+    "end": 298.32884353741497
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 5,
+    "text": "Key và Value, rồi sử dụng Query để truy xuất thông tin từ trạng thái này.",
+    "start": 298.32884353741497,
+    "end": 302.09478458049887
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 6,
+    "text": "Thay vì tạo toàn bộ ma trận tương tác giữa mọi token, mô hình cập nhật một trạng thái đại diện cho thông",
+    "start": 302.09478458049887,
+    "end": 306.78253968253966
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 6,
+    "text": "tin quá khứ.",
+    "start": 306.78253968253966,
+    "end": 307.6578231292517
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 7,
+    "text": "Khi một token mới xuất hiện, trạng thái trước đó được kết hợp với thông tin mới.",
+    "start": 307.6578231292517,
+    "end": 311.53138321995465
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 8,
+    "text": "Query của token hiện tại sau đó được sử dụng để đọc thông tin cần thiết.",
+    "start": 311.53138321995465,
+    "end": 314.73473922902497
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 9,
+    "text": "Hãy quay lại ví dụ tài liệu lập trình dài một nghìn token.",
+    "start": 314.73473922902497,
+    "end": 317.47360544217685
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 10,
+    "text": "Nếu sử dụng một dạng linear attention có trạng thái cố định, mô hình không cần xây dựng ma trận attention",
+    "start": 317.47360544217685,
+    "end": 322.37814058956917
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 10,
+    "text": "một nghìn nhân một nghìn như trước.",
+    "start": 322.37814058956917,
+    "end": 324.0673015873016
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 11,
+    "text": "Khi tăng lên mười nghìn token, chi phí attention theo chiều dài chuỗi có thể tăng gần tuyến tính,",
+    "start": 324.0673015873016,
+    "end": 328.49056689342405
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 11,
+    "text": "thay vì tăng theo bình phương.",
+    "start": 328.49056689342405,
+    "end": 329.9483900226757
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 12,
+    "text": "Trong giai đoạn sinh token, trạng thái của các tầng linear attention phù hợp cũng không nhất thiết phải",
+    "start": 329.9483900226757,
+    "end": 334.4973696145125
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 12,
+    "text": "tăng theo toàn bộ lịch sử như KV Cache của full attention.",
+    "start": 334.4973696145125,
+    "end": 337.4336961451247
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 13,
+    "text": "Đây là lợi thế rất lớn đối với các ứng dụng đọc tài liệu, phân tích nhật ký hệ thống và xử lý source code",
+    "start": 337.4336961451247,
+    "end": 342.1775963718821
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 13,
+    "text": "dài.",
+    "start": 342.1775963718821,
+    "end": 342.73963718820863
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 14,
+    "text": "Nhưng Linear Attention cũng có một điểm yếu.",
+    "start": 342.73963718820863,
+    "end": 344.82566893424035
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 15,
+    "text": "Khi một lượng thông tin rất lớn được nén vào trạng thái hữu hạn,",
+    "start": 344.82566893424035,
+    "end": 347.5407709750567
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 15,
+    "text": "mô hình có thể khó truy xuất chính xác một chi tiết nhỏ ở rất xa.",
+    "start": 347.5407709750567,
+    "end": 350.83115646258506
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 16,
+    "text": "Ví dụ, nếu bạn đưa vào AI toàn bộ source code của một dự án, rồi yêu cầu tìm chính xác một giá trị xuất",
+    "start": 350.83115646258506,
+    "end": 355.91832199546485
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 16,
+    "text": "hiện trong một file cụ thể, việc nén lịch sử có thể khiến mô hình bỏ sót chi tiết đó.",
+    "start": 355.91832199546485,
+    "end": 359.9165986394558
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 17,
+    "text": "Đây là sự đánh đổi giữa hiệu quả tính toán và khả năng ghi nhớ.",
+    "start": 359.9165986394558,
+    "end": 362.5788662131519
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 18,
+    "text": "SpikingBrain sử dụng các cấu hình kiến trúc khác nhau để tìm sự cân bằng giữa hai mục tiêu này.",
+    "start": 362.5788662131519,
+    "end": 366.79764172335604
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 18,
+    "text": "Và ở thế hệ thứ hai, nhóm nghiên cứu phát triển một cơ chế attention lai để cải thiện khả năng truy xuất",
+    "start": 366.79764172335604,
+    "end": 371.7538775510204
+  },
+  {
+    "chapter": 4,
+    "title": "4. Linear Attention",
+    "p": 18,
+    "text": "thông tin.",
+    "start": 371.7538775510204,
+    "end": 372.43532879818594
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 0,
+    "text": "SpikingBrain nhanh hơn các mô hình ngôn ngữ hiện nay một trăm lần.",
+    "start": 372.43532879818594,
+    "end": 375.6392290249433
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 0,
+    "text": "Đây là thông tin được chia sẻ rộng rãi. Nhưng chúng ta cần hiểu chính xác ý nghĩa của con số này.",
+    "start": 375.6392290249433,
+    "end": 379.82181405895693
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 1,
+    "text": "Quá trình inference của một mô hình ngôn ngữ thường được chia thành hai giai đoạn.",
+    "start": 379.82181405895693,
+    "end": 383.23818594104307
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 2,
+    "text": "Giai đoạn đầu tiên được gọi là Prefill. Mô hình đọc và xử lý toàn bộ dữ liệu đầu vào.",
+    "start": 383.23818594104307,
+    "end": 386.9822222222222
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 3,
+    "text": "Giai đoạn thứ hai được gọi là Decode. Mô hình lần lượt sinh các token để tạo thành câu trả lời.",
+    "start": 386.9822222222222,
+    "end": 391.47668934240363
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 4,
+    "text": "Thời gian từ khi nhận yêu cầu đến khi xuất hiện token đầu tiên được gọi là Time to First Token,",
+    "start": 391.47668934240363,
+    "end": 395.83809523809526
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 4,
+    "text": "viết tắt là TTFT.",
+    "start": 395.83809523809526,
+    "end": 397.2409977324263
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 5,
+    "text": "SpikingBrain có lợi thế đặc biệt lớn trong giai đoạn xử lý đầu vào dài.",
+    "start": 397.2409977324263,
+    "end": 400.42625850340136
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 6,
+    "text": "Trong benchmark được công bố cho thế hệ đầu tiên, tại độ dài khoảng hai trăm năm mươi sáu nghìn token,",
+    "start": 400.42625850340136,
+    "end": 404.8431292517007
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 6,
+    "text": "SpikingBrain bảy tỷ tham số đạt mức tăng tốc khoảng bảy phẩy ba lần so với Qwen hai chấm năm,",
+    "start": 404.8431292517007,
+    "end": 409.0683900226757
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 6,
+    "text": "cùng quy mô tham số.",
+    "start": 409.0683900226757,
+    "end": 410.23863945578233
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 7,
+    "text": "Khi context tăng lên một triệu token, mức tăng tốc được báo cáo đạt khoảng hai mươi sáu phẩy năm lần.",
+    "start": 410.23863945578233,
+    "end": 414.8975510204082
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 8,
+    "text": "Tại bốn triệu token, nhóm nghiên cứu công bố mức tăng tốc hơn một trăm lần.",
+    "start": 414.8975510204082,
+    "end": 418.4777324263039
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 9,
+    "text": "Tuy nhiên, con số này phải được hiểu trong cấu hình benchmark và phương pháp so sánh của nghiên cứu.",
+    "start": 418.4777324263039,
+    "end": 422.8332879818594
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 9,
+    "text": "Nó không chứng minh mọi câu trả lời đều được tạo ra nhanh hơn một trăm lần.",
+    "start": 422.8332879818594,
+    "end": 426.0217233560091
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 10,
+    "text": "Các thử nghiệm cũng sử dụng nhiều GPU và tăng tài nguyên phần cứng theo độ dài đầu vào.",
+    "start": 426.0217233560091,
+    "end": 429.7352380952381
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 11,
+    "text": "Bên cạnh tốc độ, nghiên cứu còn đưa ra mức giảm năng lượng lên đến chín mươi bảy phẩy bảy phần trăm đối",
+    "start": 429.7352380952381,
+    "end": 434.0541496598639
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 11,
+    "text": "với phép tính được phân tích, so với phép nhân cộng tích lũy ở độ chính xác FP16.",
+    "start": 434.0541496598639,
+    "end": 438.22326530612247
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 12,
+    "text": "Đây là mức tiết kiệm năng lượng ước tính ở cấp độ phép toán trên phần cứng phù hợp,",
+    "start": 438.22326530612247,
+    "end": 441.5427664399093
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 12,
+    "text": "không phải mức giảm điện năng của toàn bộ máy chủ.",
+    "start": 441.5427664399093,
+    "end": 443.62285714285713
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 13,
+    "text": "Một thành tựu kỹ thuật khác là quá trình huấn luyện tiếp nối bằng khoảng một trăm năm mươi tỷ token trên",
+    "start": 443.62285714285713,
+    "end": 448.49827664399095
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 13,
+    "text": "cụm GPU MetaX của Trung Quốc.",
+    "start": 448.49827664399095,
+    "end": 450.1887074829932
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 14,
+    "text": "Điều này cho thấy khả năng triển khai quy trình huấn luyện trên nền tảng phần cứng không phải NVIDIA.",
+    "start": 450.1887074829932,
+    "end": 454.4602721088435
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 15,
+    "text": "Nhưng điều quan trọng nhất vẫn là chất lượng đầu ra.",
+    "start": 454.4602721088435,
+    "end": 456.690612244898
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 16,
+    "text": "Một mô hình phản hồi nhanh nhưng thường xuyên đưa ra kết quả sai có thể khiến toàn bộ hệ thống phải thực",
+    "start": 456.690612244898,
+    "end": 461.1093424036281
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 16,
+    "text": "hiện nhiều lần sửa lỗi.",
+    "start": 461.1093424036281,
+    "end": 462.32766439909295
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 17,
+    "text": "Vì vậy, chúng ta phải đánh giá đồng thời tốc độ, độ chính xác,",
+    "start": 462.32766439909295,
+    "end": 465.10639455782314
+  },
+  {
+    "chapter": 5,
+    "title": "5. Benchmark tốc độ và năng lượng",
+    "p": 17,
+    "text": "bộ nhớ và chi phí cho mỗi kết quả thực sự đạt yêu cầu.",
+    "start": 465.10639455782314,
+    "end": 467.7481632653061
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 0,
+    "text": "Tháng tư năm hai nghìn không trăm hai mươi sáu, nhóm nghiên cứu công bố SpikingBrain hai chấm không.",
+    "start": 467.7481632653061,
+    "end": 472.35392290249433
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 1,
+    "text": "Thế hệ mới sử dụng mô hình ngôn ngữ năm tỷ tham số, đồng thời có phiên bản Vision Language Model,",
+    "start": 472.35392290249433,
+    "end": 476.83736961451245
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 1,
+    "text": "hỗ trợ xử lý cả hình ảnh và văn bản.",
+    "start": 476.83736961451245,
+    "end": 478.81873015873015
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 2,
+    "text": "Điểm cải tiến quan trọng nhất nằm ở kiến trúc Dual-Space Sparse Attention,",
+    "start": 478.81873015873015,
+    "end": 482.08126984126983
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 2,
+    "text": "viết tắt là DSSA.",
+    "start": 482.08126984126983,
+    "end": 483.3121541950113
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 3,
+    "text": "Kiến trúc này kết hợp hai hướng attention khác nhau.",
+    "start": 483.3121541950113,
+    "end": 485.8892970521542
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 4,
+    "text": "Hướng thứ nhất là Sparse Softmax Attention, sử dụng cơ chế Mixture of Block Attention,",
+    "start": 485.8892970521542,
+    "end": 490.3449886621315
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 4,
+    "text": "gọi tắt là MoBA.",
+    "start": 490.3449886621315,
+    "end": 491.47909297052155
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 5,
+    "text": "Thay vì xử lý toàn bộ context bằng full attention, mô hình lựa chọn những khối thông tin có liên quan để",
+    "start": 491.47909297052155,
+    "end": 496.35215419501134
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 5,
+    "text": "thực hiện attention.",
+    "start": 496.35215419501134,
+    "end": 497.56643990929706
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 6,
+    "text": "Hướng thứ hai là Sparse Linear Attention, sử dụng cơ chế Sparse State Expansion,",
+    "start": 497.56643990929706,
+    "end": 501.61773242630386
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 6,
+    "text": "gọi tắt là SSE.",
+    "start": 501.61773242630386,
+    "end": 502.7824036281179
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 7,
+    "text": "Cơ chế này hướng đến việc cải thiện khả năng biểu diễn thông tin trong trạng thái bộ nhớ,",
+    "start": 502.7824036281179,
+    "end": 506.1898412698413
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 7,
+    "text": "đồng thời duy trì hiệu quả của linear attention.",
+    "start": 506.1898412698413,
+    "end": 508.2948752834467
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 8,
+    "text": "Bằng cách kết hợp các tầng attention khác nhau, mô hình có thể cân bằng tốt hơn giữa khả năng truy xuất",
+    "start": 508.2948752834467,
+    "end": 513.2074376417233
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 8,
+    "text": "thông tin và chi phí tính toán.",
+    "start": 513.2074376417233,
+    "end": 514.7263945578231
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 9,
+    "text": "SpikingBrain hai chấm không còn sử dụng cơ chế Dual-Path Activation Coding,",
+    "start": 514.7263945578231,
+    "end": 518.6497052154195
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 9,
+    "text": "hỗ trợ hai hướng triển khai phần cứng.",
+    "start": 518.6497052154195,
+    "end": 520.5068934240363
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 10,
+    "text": "Một hướng sử dụng FP8, phù hợp với GPU có khả năng tăng tốc các phép toán tương ứng.",
+    "start": 520.5068934240363,
+    "end": 524.7796825396825
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 11,
+    "text": "Hướng còn lại sử dụng biểu diễn INT8 kết hợp mã hóa xung, hướng đến phần cứng tính toán theo sự kiện.",
+    "start": 524.7796825396825,
+    "end": 529.6699319727891
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 12,
+    "text": "Các kết quả benchmark cho thấy thế hệ thứ hai cải thiện nhiều mặt so với thế hệ đầu tiên.",
+    "start": 529.6699319727891,
+    "end": 533.6256689342404
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 13,
+    "text": "Tuy nhiên, những mô hình Transformer có cùng quy mô, chẳng hạn Qwen,",
+    "start": 533.6256689342404,
+    "end": 537.1099319727891
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 13,
+    "text": "vẫn có thể đạt kết quả cao hơn ở một số bài kiểm tra kiến thức,",
+    "start": 537.1099319727891,
+    "end": 539.9500226757369
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 13,
+    "text": "suy luận hoặc truy xuất thông tin.",
+    "start": 539.9500226757369,
+    "end": 541.8216326530612
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 14,
+    "text": "SpikingBrain hai chấm không không phải một mô hình vượt trội tuyệt đối.",
+    "start": 541.8216326530612,
+    "end": 545.1573242630385
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 14,
+    "text": "Nó là một bước tiến trong việc tìm kiếm sự cân bằng giữa năng lực trí tuệ,",
+    "start": 545.1573242630385,
+    "end": 548.2606802721089
+  },
+  {
+    "chapter": 6,
+    "title": "6. SpikingBrain 2.0",
+    "p": 14,
+    "text": "hiệu quả tính toán và khả năng triển khai.",
+    "start": 548.2606802721089,
+    "end": 550.1437641723356
+  },
+  {
+    "chapter": 7,
+    "title": "7. Triển khai local",
+    "p": 0,
+    "text": "Một ưu điểm quan trọng của SpikingBrain là nhóm nghiên cứu đã công khai mã nguồn và các checkpoint mô",
+    "start": 550.1437641723356,
+    "end": 554.5756462585034
+  },
+  {
+    "chapter": 7,
+    "title": "7. Triển khai local",
+    "p": 0,
+    "text": "hình.",
+    "start": 554.5756462585034,
+    "end": 555.1408163265306
+  },
+  {
+    "chapter": 7,
+    "title": "7. Triển khai local",
+    "p": 1,
+    "text": "Điều này mở ra khả năng triển khai inference local, không cần trả phí API cho mỗi token.",
+    "start": 555.1408163265306,
+    "end": 559.4208163265306
+  },
+  {
+    "chapter": 7,
+    "title": "7. Triển khai local",
+    "p": 2,
+    "text": "Nhưng chúng ta cần xem xét hai yếu tố: dung lượng bộ nhớ và khả năng tương thích phần mềm.",
+    "start": 559.4208163265306,
+    "end": 563.6725170068028
+  },
+  {
+    "chapter": 7,
+    "title": "7. Triển khai local",
+    "p": 3,
+    "text": "Một mô hình năm tỷ tham số ở độ chính xác mười sáu bit cần khoảng mười gigabyte bộ nhớ chỉ để lưu trọng",
+    "start": 563.6725170068028,
+    "end": 568.4527437641723
+  },
+  {
+    "chapter": 7,
+    "title": "7. Triển khai local",
+    "p": 3,
+    "text": "số.",
+    "start": 568.4527437641723,
+    "end": 568.9859863945578
+  },
+  {
+    "chapter": 7,
+    "title": "7. Triển khai local",
+    "p": 4,
+    "text": "Nếu được lượng tử hóa xuống tám bit, dung lượng trọng số lý thuyết giảm còn khoảng năm gigabyte.",
+    "start": 568.9859863945578,
+    "end": 573.2377324263039
+  },
+  {
+    "chapter": 7,
+    "title": "7. Triển khai local",
+    "p": 5,
+    "text": "Với bốn bit, con số này có thể giảm xuống khoảng hai phẩy năm gigabyte.",
+    "start": 573.2377324263039,
+    "end": 576.7131972789116
+  },
+  {
+    "chapter": 7,
+    "title": "7. Triển khai local",
+    "p": 6,
+    "text": "Tuy nhiên, tổng bộ nhớ thực tế còn bao gồm activation, trạng thái attention,",
+    "start": 576.7131972789116,
+    "end": 580.6138775510204
+  },
+  {
+    "chapter": 7,
+    "title": "7. Triển khai local",
+    "p": 6,
+    "text": "runtime và hệ điều hành. Đồng thời, các định dạng lượng tử hóa tương ứng phải được hỗ trợ.",
+    "start": 580.6138775510204,
+    "end": 584.6708843537415
+  },
+  {
+    "chapter": 7,
+    "title": "7. Triển khai local",
+    "p": 7,
+    "text": "SpikingBrain hai chấm không có implementation dành cho Transformers và plugin dành cho vLLM.",
+    "start": 584.6708843537415,
+    "end": 589.8804081632653
+  },
+  {
+    "chapter": 7,
+    "title": "7. Triển khai local",
+    "p": 8,
+    "text": "Sau khi thiết lập model server, chúng ta có thể xây dựng một dịch vụ API tương thích với định dạng",
+    "start": 589.8804081632653,
+    "end": 594.5919274376417
+  },
+  {
+    "chapter": 7,
+    "title": "7. Triển khai local",
+    "p": 8,
+    "text": "OpenAI.",
+    "start": 594.5919274376417,
+    "end": 595.370612244898
+  },
+  {
+    "chapter": 7,
+    "title": "7. Triển khai local",
+    "p": 9,
+    "text": "Các ứng dụng Python, JavaScript hoặc Flutter có thể giao tiếp với dịch vụ này mà không cần trực tiếp quản",
+    "start": 595.370612244898,
+    "end": 600.2449886621315
+  },
+  {
+    "chapter": 7,
+    "title": "7. Triển khai local",
+    "p": 9,
+    "text": "lý toàn bộ quá trình inference.",
+    "start": 600.2449886621315,
+    "end": 601.8547845804989
+  },
+  {
+    "chapter": 7,
+    "title": "7. Triển khai local",
+    "p": 10,
+    "text": "Đối với MacBook sử dụng Apple Silicon, vấn đề lớn không chỉ là RAM mà còn là khả năng hỗ trợ những toán",
+    "start": 601.8547845804989,
+    "end": 606.9375963718821
+  },
+  {
+    "chapter": 7,
+    "title": "7. Triển khai local",
+    "p": 10,
+    "text": "tử đặc biệt của kiến trúc.",
+    "start": 606.9375963718821,
+    "end": 608.2231292517007
+  },
+  {
+    "chapter": 7,
+    "title": "7. Triển khai local",
+    "p": 11,
+    "text": "Không thể mặc định rằng SpikingBrain sẽ chạy bằng Ollama hoặc MLX giống như các model phổ biến khác.",
+    "start": 608.2231292517007,
+    "end": 612.8133786848073
+  },
+  {
+    "chapter": 7,
+    "title": "7. Triển khai local",
+    "p": 12,
+    "text": "Vì vậy, trước khi sử dụng trong production, developer cần kiểm tra runtime,",
+    "start": 612.8133786848073,
+    "end": 616.7301587301587
+  },
+  {
+    "chapter": 7,
+    "title": "7. Triển khai local",
+    "p": 12,
+    "text": "khả năng chạy offline, tốc độ inference, bộ nhớ thực tế và chất lượng đầu ra.",
+    "start": 616.7301587301587,
+    "end": 620.5165986394558
+  },
+  {
+    "chapter": 8,
+    "title": "8. ORBIT AI Studio",
+    "p": 0,
+    "text": "Hãy tưởng tượng một công ty phần mềm được vận hành bởi hai mươi bốn AI Agent.",
+    "start": 620.5165986394558,
+    "end": 623.9118367346939
+  },
+  {
+    "chapter": 8,
+    "title": "8. ORBIT AI Studio",
+    "p": 1,
+    "text": "Một nhóm Agent phụ trách nghiên cứu thị trường. Một nhóm phân tích nghiệp vụ.",
+    "start": 623.9118367346939,
+    "end": 627.7534240362812
+  },
+  {
+    "chapter": 8,
+    "title": "8. ORBIT AI Studio",
+    "p": 1,
+    "text": "Các nhóm khác thực hiện lập kế hoạch, thiết kế, lập trình, kiểm thử,",
+    "start": 627.7534240362812,
+    "end": 631.2488435374149
+  },
+  {
+    "chapter": 8,
+    "title": "8. ORBIT AI Studio",
+    "p": 1,
+    "text": "bảo mật, triển khai và marketing.",
+    "start": 631.2488435374149,
+    "end": 633.2275283446712
+  },
+  {
+    "chapter": 8,
+    "title": "8. ORBIT AI Studio",
+    "p": 2,
+    "text": "Mỗi nhóm liên tục tạo ra tài liệu, source code, báo cáo, nhật ký thực thi và kết quả kiểm thử.",
+    "start": 633.2275283446712,
+    "end": 637.935918367347
+  },
+  {
+    "chapter": 8,
+    "title": "8. ORBIT AI Studio",
+    "p": 3,
+    "text": "Theo thời gian, khối lượng dữ liệu ngày càng lớn. Đây chính là môi trường mà một kiến trúc xử lý context",
+    "start": 637.935918367347,
+    "end": 642.9177777777778
+  },
+  {
+    "chapter": 8,
+    "title": "8. ORBIT AI Studio",
+    "p": 3,
+    "text": "dài hiệu quả có thể phát huy lợi thế.",
+    "start": 642.9177777777778,
+    "end": 644.7016326530612
+  },
+  {
+    "chapter": 8,
+    "title": "8. ORBIT AI Studio",
+    "p": 4,
+    "text": "Trong ORBIT AI Studio, SpikingBrain có thể được tích hợp như một AI Provider độc lập.",
+    "start": 644.7016326530612,
+    "end": 649.0336961451247
+  },
+  {
+    "chapter": 8,
+    "title": "8. ORBIT AI Studio",
+    "p": 5,
+    "text": "Smart Model Router sẽ lựa chọn model dựa trên loại công việc,",
+    "start": 649.0336961451247,
+    "end": 651.6810430839002
+  },
+  {
+    "chapter": 8,
+    "title": "8. ORBIT AI Studio",
+    "p": 5,
+    "text": "năng lực đã được kiểm chứng và tài nguyên còn lại.",
+    "start": 651.6810430839002,
+    "end": 653.8616326530612
+  },
+  {
+    "chapter": 8,
+    "title": "8. ORBIT AI Studio",
+    "p": 6,
+    "text": "Ví dụ, Agent nghiên cứu có thể sử dụng SpikingBrain để phân tích tài liệu dài.",
+    "start": 653.8616326530612,
+    "end": 657.8008163265306
+  },
+  {
+    "chapter": 8,
+    "title": "8. ORBIT AI Studio",
+    "p": 7,
+    "text": "Agent QA có thể thử nghiệm khả năng tổng hợp hàng nghìn dòng nhật ký kiểm thử.",
+    "start": 657.8008163265306,
+    "end": 661.4962811791384
+  },
+  {
+    "chapter": 8,
+    "title": "8. ORBIT AI Studio",
+    "p": 8,
+    "text": "Trong khi đó, Agent lập trình vẫn có thể sử dụng một model chuyên biệt về code nếu model đó tạo ra kết",
+    "start": 661.4962811791384,
+    "end": 666.5096598639456
+  },
+  {
+    "chapter": 8,
+    "title": "8. ORBIT AI Studio",
+    "p": 8,
+    "text": "quả tốt hơn.",
+    "start": 666.5096598639456,
+    "end": 667.3407256235828
+  },
+  {
+    "chapter": 8,
+    "title": "8. ORBIT AI Studio",
+    "p": 9,
+    "text": "Hai mươi bốn Agent không nhất thiết phải sử dụng hai mươi bốn instance model riêng biệt.",
+    "start": 667.3407256235828,
+    "end": 671.4690702947846
+  },
+  {
+    "chapter": 8,
+    "title": "8. ORBIT AI Studio",
+    "p": 10,
+    "text": "Nhiều Agent có thể chia sẻ một model server thông qua hệ thống hàng đợi và điều phối tài nguyên.",
+    "start": 671.4690702947846,
+    "end": 675.5492063492063
+  },
+  {
+    "chapter": 8,
+    "title": "8. ORBIT AI Studio",
+    "p": 11,
+    "text": "Tuy nhiên, trước khi SpikingBrain được sử dụng chính thức, nó phải vượt qua những bài kiểm tra về chất",
+    "start": 675.5492063492063,
+    "end": 680.491201814059
+  },
+  {
+    "chapter": 8,
+    "title": "8. ORBIT AI Studio",
+    "p": 11,
+    "text": "lượng đầu ra, structured output, khả năng suy luận, cross-review và Quality Gates.",
+    "start": 680.491201814059,
+    "end": 685.1981859410431
+  },
+  {
+    "chapter": 8,
+    "title": "8. ORBIT AI Studio",
+    "p": 12,
+    "text": "Một công ty AI hiệu quả không chỉ cần những model chạy nhanh.",
+    "start": 685.1981859410431,
+    "end": 687.9210430839003
+  },
+  {
+    "chapter": 8,
+    "title": "8. ORBIT AI Studio",
+    "p": 12,
+    "text": "Nó cần những model tạo ra kết quả đáng tin cậy, với chi phí vận hành hợp lý.",
+    "start": 687.9210430839003,
+    "end": 691.6697052154195
+  },
+  {
+    "chapter": 9,
+    "title": "Kết luận",
+    "p": 0,
+    "text": "SpikingBrain chưa thay thế được Transformer. Nhưng nó cho thấy rằng trí tuệ nhân tạo không nhất thiết",
+    "start": 691.6697052154195,
+    "end": 696.4911111111111
+  },
+  {
+    "chapter": 9,
+    "title": "Kết luận",
+    "p": 0,
+    "text": "phải phát triển bằng cách liên tục tăng kích thước mô hình.",
+    "start": 696.4911111111111,
+    "end": 699.0345124716554
+  },
+  {
+    "chapter": 9,
+    "title": "Kết luận",
+    "p": 1,
+    "text": "Bằng những kiến trúc hiệu quả hơn, AI có thể hướng đến khả năng xử lý nhiều thông tin với ít tài nguyên",
+    "start": 699.0345124716554,
+    "end": 703.3850340136055
+  },
+  {
+    "chapter": 9,
+    "title": "Kết luận",
+    "p": 1,
+    "text": "hơn.",
+    "start": 703.3850340136055,
+    "end": 703.9161904761904
+  },
+  {
+    "chapter": 9,
+    "title": "Kết luận",
+    "p": 2,
+    "text": "Và thước đo cuối cùng không chỉ là tốc độ, mà là chất lượng trí tuệ trên mỗi đơn vị tài nguyên.",
+    "start": 703.9161904761904,
+    "end": 707.9627664399093
+  }
+]
